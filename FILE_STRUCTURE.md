@@ -107,6 +107,7 @@ tech-forum/
 ## Key Files Explained
 
 ### Root Level
+
 - **README.md**: Project overview, features, and technology stack
 - **PROJECT_SUMMARY.md**: Comprehensive summary with implementation roadmap
 - **QUICK_START.md**: Fast setup guide to get running in 5 minutes
@@ -115,6 +116,7 @@ tech-forum/
 - **docker-compose.yml**: PostgreSQL and Redis services for local development
 
 ### Web Application (`apps/web/`)
+
 - **src/app/**: Next.js 14 App Router structure
   - **page.tsx**: Homepage with categories, stats, recent threads
   - **layout.tsx**: Root layout with navbar, footer, providers
@@ -128,6 +130,7 @@ tech-forum/
   - **trpc.ts**: tRPC client configuration
 
 ### Mobile Application (`apps/mobile/`)
+
 - **App.tsx**: Main app with bottom tab navigation
 - **src/screens/**: Full-screen components
   - **HomeScreen.tsx**: Dashboard with stats and recent discussions
@@ -137,6 +140,7 @@ tech-forum/
 - **app.json**: Expo configuration (app name, icons, splash screen)
 
 ### Database Package (`packages/db/`)
+
 - **schema.prisma**: Complete database schema
   - User management (authentication, profiles, settings)
   - Forum structure (categories, threads, posts, comments)
@@ -148,6 +152,7 @@ tech-forum/
 - **index.ts**: Prisma client with connection handling
 
 ### Documentation (`docs/`)
+
 - **ARCHITECTURE.md**: System design, tech stack, data flow, security
 - **DEPLOYMENT.md**: Production deployment for Vercel and EAS
 - **DEVELOPMENT.md**: Local setup, workflow, coding standards
@@ -156,11 +161,13 @@ tech-forum/
 ## Files NOT Created Yet (To Implement)
 
 ### Authentication
+
 - `apps/web/src/app/api/auth/[...nextauth]/route.ts` - NextAuth.js config
 - `apps/web/src/app/auth/signin/page.tsx` - Sign in page
 - `apps/web/src/app/auth/signup/page.tsx` - Sign up page
 
 ### tRPC API
+
 - `packages/api/src/index.ts` - API package entry
 - `packages/api/src/trpc.ts` - tRPC context and procedures
 - `packages/api/src/routers/` - All API routers
@@ -171,6 +178,7 @@ tech-forum/
   - etc.
 
 ### Additional Pages
+
 - Thread detail pages
 - User profile pages
 - Settings pages
@@ -180,24 +188,28 @@ tech-forum/
 ## Total Files Created: 40+
 
 ### Configuration Files: 12
+
 - package.json files (3)
 - TypeScript configs (3)
 - Next.js, Tailwind, PostCSS configs (3)
 - Docker, Babel, Expo configs (3)
 
 ### Source Code Files: 20+
+
 - Web components and pages (10)
 - Mobile screens (4)
 - Database schema and utilities (3)
 - Shared utilities (3)
 
 ### Documentation Files: 8
+
 - Main docs (README, SUMMARY, etc.) (5)
 - Technical docs (3)
 
 ## What's Included vs What Needs Implementation
 
 ### ✅ Fully Implemented
+
 - Project structure and configuration
 - Database schema (complete)
 - UI component library (shadcn/ui)
@@ -207,6 +219,7 @@ tech-forum/
 - Comprehensive documentation
 
 ### 🔨 Needs Implementation (2-8 weeks)
+
 - NextAuth.js authentication
 - tRPC API routers
 - Thread and post pages

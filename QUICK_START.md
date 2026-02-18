@@ -3,6 +3,7 @@
 Get TechForum running in 5 minutes!
 
 ## Prerequisites Check
+
 ```bash
 node --version  # Should be 18+
 npm --version   # Should be 9+
@@ -12,6 +13,7 @@ docker --version # Optional but recommended
 ## Installation
 
 ### 1. Clone & Install
+
 ```bash
 git clone <your-repo-url> tech-forum
 cd tech-forum
@@ -19,6 +21,7 @@ npm install
 ```
 
 ### 2. Start Services
+
 ```bash
 # With Docker (recommended)
 docker-compose up -d
@@ -28,6 +31,7 @@ docker-compose up -d
 ```
 
 ### 3. Configure Environment
+
 ```bash
 cp .env.example .env
 
@@ -38,6 +42,7 @@ NEXTAUTH_URL="http://localhost:3000"
 ```
 
 ### 4. Setup Database
+
 ```bash
 cd packages/db
 npm run db:generate
@@ -47,6 +52,7 @@ cd ../..
 ```
 
 ### 5. Start Development
+
 ```bash
 # Start everything
 npm run dev
@@ -114,24 +120,28 @@ tech-forum/
 ## Troubleshooting
 
 **Port 3000 in use?**
+
 ```bash
 lsof -i :3000
 kill -9 <PID>
 ```
 
 **Database connection error?**
+
 ```bash
 docker-compose up -d postgres
 # Then update .env with correct DATABASE_URL
 ```
 
 **Module not found?**
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
 **Prisma client error?**
+
 ```bash
 cd packages/db
 npm run db:generate

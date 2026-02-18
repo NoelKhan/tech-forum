@@ -45,6 +45,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ## Technology Stack
 
 ### Frontend
+
 - **Framework**: Next.js 14 (App Router)
 - **Language**: TypeScript
 - **UI Library**: React 18
@@ -53,12 +54,14 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 - **Forms**: React Hook Form + Zod
 
 ### Mobile
+
 - **Framework**: React Native with Expo
 - **Navigation**: React Navigation
 - **State**: Zustand + React Query
 - **UI**: React Native components + custom design system
 
 ### Backend
+
 - **API**: tRPC (type-safe, no code generation)
 - **Database**: PostgreSQL 14+
 - **ORM**: Prisma
@@ -68,6 +71,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 - **File Storage**: AWS S3 or Cloudinary
 
 ### DevOps
+
 - **Containerization**: Docker + Docker Compose
 - **CI/CD**: GitHub Actions
 - **Hosting**: Vercel (web), EAS (mobile)
@@ -77,29 +81,34 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ## Key Design Decisions
 
 ### 1. Monorepo Structure
+
 **Why**: Code sharing between web and mobile, unified tooling, easier dependency management.
 - Uses npm workspaces + Turbo for fast builds
 - Shared packages: `db`, `api`, `types`, `ui`
 
 ### 2. tRPC for API
+
 **Why**: End-to-end type safety without code generation, excellent DX.
 - Automatic type inference
 - No REST boilerplate
 - Works seamlessly with React Query
 
 ### 3. Next.js App Router
+
 **Why**: Latest features, better performance, streaming SSR.
 - Server Components for zero JS overhead
 - Parallel routes for complex layouts
 - Server Actions for mutations
 
 ### 4. Prisma ORM
+
 **Why**: Type-safe database access, great migrations, excellent tooling.
 - Generated TypeScript types
 - Migration system
 - Prisma Studio for DB exploration
 
 ### 5. NextAuth.js
+
 **Why**: Industry standard, supports multiple providers, session management.
 - OAuth (Google, GitHub, Discord)
 - Credentials provider
@@ -108,6 +117,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ## Data Flow
 
 ### Read Operation (Server-Side)
+
 ```
 1. Client → Next.js Server Component
 2. Server Component → Direct Prisma query
@@ -117,6 +127,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ```
 
 ### Read Operation (Client-Side)
+
 ```
 1. Client → tRPC Client
 2. tRPC → API Route Handler
@@ -126,6 +137,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ```
 
 ### Write Operation
+
 ```
 1. Client → Form submission/Button click
 2. tRPC mutation → API handler
@@ -139,6 +151,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ## Database Schema
 
 ### Core Entities
+
 - **User**: Authentication, profile, preferences
 - **Category**: Top-level organization
 - **Thread**: Discussion topic
@@ -151,6 +164,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 - **DirectMessage**: Private messaging
 
 ### Relationships
+
 ```
 Category (1) ─── (N) Thread
 Thread (1) ─── (N) Post
@@ -162,22 +176,26 @@ User (N) ─── (N) Follow (self-referencing)
 ## Security
 
 ### Authentication
+
 - Session-based auth with NextAuth.js
 - Secure HTTP-only cookies
 - CSRF protection built-in
 
 ### Authorization
+
 - Role-based access control (User, Moderator, Admin)
 - Middleware protection for routes
 - tRPC context with user info
 
 ### Data Protection
+
 - Input validation with Zod
 - SQL injection prevention (Prisma)
 - XSS prevention (React escaping)
 - Rate limiting on API routes
 
 ### Content Security
+
 - CSP headers
 - CORS configuration
 - Secure file uploads
@@ -186,6 +204,7 @@ User (N) ─── (N) Follow (self-referencing)
 ## Performance Optimizations
 
 ### Caching Strategy
+
 1. **Static Generation**: Public pages (categories, popular threads)
 2. **ISR**: Semi-static content (thread lists, user profiles)
 3. **Redis Cache**: Frequently accessed data
@@ -193,12 +212,14 @@ User (N) ─── (N) Follow (self-referencing)
 5. **CDN**: Static assets, images
 
 ### Database Optimization
+
 - Proper indexing on frequently queried columns
 - Pagination for large result sets
 - Connection pooling
 - Read replicas for scaling
 
 ### Frontend Optimization
+
 - Code splitting (automatic with Next.js)
 - Image optimization (next/image)
 - Lazy loading components
@@ -207,18 +228,21 @@ User (N) ─── (N) Follow (self-referencing)
 ## Scalability Considerations
 
 ### Horizontal Scaling
+
 - Stateless API design
 - Session stored in Redis/database
 - File storage on S3 (not local)
 - WebSocket can be separate service
 
 ### Database Scaling
+
 - Connection pooling
 - Read replicas for read-heavy operations
 - Partitioning for very large tables
 - Full-text search via Elasticsearch/Algolia
 
 ### CDN & Edge
+
 - Static assets on CDN
 - Edge functions for geo-distributed users
 - Image optimization via CDN
@@ -226,16 +250,19 @@ User (N) ─── (N) Follow (self-referencing)
 ## Monitoring & Observability
 
 ### Error Tracking
+
 - Sentry for error monitoring
 - Source maps for production debugging
 - Error boundaries in React
 
 ### Performance Monitoring
+
 - Vercel Analytics
 - Web Vitals tracking
 - API response time monitoring
 
 ### Logging
+
 - Structured logging
 - Log aggregation (production)
 - Audit logs for moderation actions
@@ -243,6 +270,7 @@ User (N) ─── (N) Follow (self-referencing)
 ## Development Workflow
 
 ### Local Development
+
 ```bash
 1. Start PostgreSQL & Redis (Docker Compose)
 2. Run database migrations
@@ -251,12 +279,14 @@ User (N) ─── (N) Follow (self-referencing)
 ```
 
 ### Testing Strategy
+
 - Unit tests: Jest
 - Integration tests: Playwright
 - E2E tests: Playwright
 - Component tests: React Testing Library
 
 ### Deployment
+
 - **Web**: Automatic deployment to Vercel on push
 - **Mobile**: EAS Build for app stores
 - **Database**: Managed PostgreSQL (Vercel Postgres, Supabase, etc.)

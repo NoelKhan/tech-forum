@@ -5,6 +5,7 @@
 ### Phase 1: Foundation & API ✅ COMPLETE
 
 #### 1. Dependencies Installation
+
 - ✅ Installed database package (`packages/db`)
 - ✅ Installed web app dependencies (`apps/web`) - 554 packages
 - ✅ Installed mobile app dependencies (`apps/mobile`) - 1,286 packages
@@ -59,6 +60,7 @@ Created comprehensive API package (`packages/api`) with 5 routers:
 - ✅ `index.ts` - Main app router combining all routers
 
 #### 3. NextAuth.js Authentication
+
 **Configuration** (`apps/web/src/lib/auth.ts`):
 - ✅ OAuth Providers: Google, GitHub, Discord
 - ✅ Credentials provider with bcrypt password hashing
@@ -79,6 +81,7 @@ Created comprehensive API package (`packages/api`) with 5 routers:
 ### Phase 2: Core Pages & Features ✅ COMPLETE
 
 #### 1. Thread Pages
+
 **Threads List** (`/threads/page.tsx`):
 - ✅ Infinite scroll pagination
 - ✅ Filtering by category and tags
@@ -105,6 +108,7 @@ Created comprehensive API package (`packages/api`) with 5 routers:
 - ✅ Redirect to thread after creation
 
 #### 2. User Profile Pages
+
 **User Profile** (`/users/[username]/page.tsx`):
 - ✅ User info display (avatar, name, username, bio, role badge)
 - ✅ Profile stats (threads, posts, followers, following, reputation)
@@ -118,17 +122,20 @@ Created comprehensive API package (`packages/api`) with 5 routers:
 ### Phase 3: Additional Features (Implemented via API)
 
 #### Voting & Bookmarking ✅ 
+
 - ✅ Thread voting (UP/DOWN) with toggle functionality
 - ✅ Post voting system
 - ✅ Comment voting system
 - ✅ Thread bookmarking
 
 #### Social Features ✅
+
 - ✅ Follow/Unfollow users
 - ✅ Block/Unblock users
 - ✅ Follower counts and tracking
 
 #### Moderation System ✅ (API Ready)
+
 - ✅ Role-based access (USER, MODERATOR, ADMIN)
 - ✅ Admin-only procedures for category management
 - ✅ Moderator/Admin can delete any content
@@ -140,6 +147,7 @@ Created comprehensive API package (`packages/api`) with 5 routers:
 ## 📁 File Structure Created
 
 ### Backend/API (11 files)
+
 ```
 packages/
 ├── api/
@@ -162,6 +170,7 @@ packages/
 ```
 
 ### Frontend Web (9 files)
+
 ```
 apps/web/src/
 ├── lib/
@@ -215,11 +224,13 @@ UPLOADTHING_APP_ID=""
 ## 🚀 How to Run
 
 ### 1. Start Docker (PostgreSQL & Redis)
+
 ```bash
 docker-compose up -d
 ```
 
 ### 2. Push Database Schema
+
 ```bash
 cd packages/db
 npm run db:push
@@ -229,6 +240,7 @@ npm run db:seed
 ### 3. Start Development Servers
 
 **Web App**:
+
 ```bash
 cd apps/web
 npm run dev
@@ -236,6 +248,7 @@ npm run dev
 ```
 
 **Mobile App**:
+
 ```bash
 cd apps/mobile
 npm run dev
@@ -243,6 +256,7 @@ npm run dev
 ```
 
 ### 4. Build for Production
+
 ```bash
 # From root
 npm run build
@@ -251,13 +265,16 @@ npm run build
 ## ✨ Features Summary
 
 ### Implemented ✅
+
 1. **Authentication System**
+
    - OAuth (Google, GitHub, Discord)
    - Email/Password with bcrypt
    - Session management
    - Protected routes
 
 2. **Forum Features**
+
    - Thread creation, editing, deletion
    - Post replies with nested structure
    - Comment system
@@ -267,6 +284,7 @@ npm run build
    - View counter
 
 3. **User Features**
+
    - User profiles
    - Follow/Unfollow
    - Block system
@@ -274,6 +292,7 @@ npm run build
    - Reputation system
 
 4. **UI/UX**
+
    - Responsive design
    - Dark/Light mode (via providers)
    - Infinite scroll pagination
@@ -282,6 +301,7 @@ npm run build
    - Error handling
 
 5. **Moderation**
+
    - Role-based permissions
    - Admin dashboard ready
    - Content reporting (DB ready)
@@ -290,47 +310,55 @@ npm run build
 ### To Implement (Optional Enhancements) 🔨
 
 1. **Search Functionality**
+
    - Full-text search for threads/posts
    - Advanced filtering
    - Search history
 
 2. **Real-time Features**
+
    - WebSocket for live updates
    - Online user status
    - Live notifications
    - Typing indicators
 
 3. **Direct Messaging**
+
    - DM interface
    - Conversation list
    - Message threading
    - Read receipts
 
 4. **File Uploads**
+
    - Image uploads for threads/profiles
    - Avatar management
    - File attachments
    - Image optimization
 
 5. **Mobile App Completion**
+
    - Match all web features
    - Push notifications
    - Offline support
    - Camera integration
 
 6. **Testing**
+
    - Unit tests (Jest)
    - Integration tests
    - E2E tests (Playwright)
    - API tests
 
 7. **Performance**
+
    - Bundle optimization
    - Image optimization
    - Caching strategy
    - CDN integration
 
 8. **Admin Dashboard**
+
    - User management
    - Content moderation
    - Analytics
@@ -354,6 +382,7 @@ Once you:
 4. Start dev server (`npm run dev`)
 
 You can:
+
 - ✅ Browse threads and categories
 - ✅ Create new threads (when signed in)
 - ✅ View thread details
@@ -374,22 +403,26 @@ You can:
 ## 📝 Next Steps for Production
 
 1. **Configure OAuth Providers**
+
    - Set up Google, GitHub, Discord OAuth apps
    - Add redirect URLs
    - Update environment variables
 
 2. **Database Setup**
+
    - Run migrations instead of `db:push`
    - Set up production PostgreSQL
    - Configure connection pooling
 
 3. **Deployment**
+
    - Deploy to Vercel (web app)
    - Deploy to EAS (mobile app)
    - Set up CI/CD pipelines
    - Configure environment variables
 
 4. **Monitoring**
+
    - Set up error tracking (Sentry)
    - Add analytics (PostHog)
    - Performance monitoring

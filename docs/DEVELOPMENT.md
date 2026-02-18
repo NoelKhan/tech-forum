@@ -5,6 +5,7 @@
 ### Prerequisites
 
 Ensure you have the following installed:
+
 - **Node.js** 18.x or higher
 - **npm** 9.x or higher  
 - **PostgreSQL** 14.x or higher
@@ -15,35 +16,42 @@ Ensure you have the following installed:
 ### Quick Start with Docker (Recommended)
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/yourusername/techforum.git
    cd techforum
    ```
 
 2. **Start services with Docker Compose**
+
    ```bash
    docker-compose up -d
    ```
+
    This starts PostgreSQL and Redis.
 
 3. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 4. **Set up environment variables**
+
    ```bash
    cp .env.example .env
    # Edit .env with your configuration
    ```
 
 5. **Initialize database**
+
    ```bash
    npm run db:push
    npm run db:seed
    ```
 
 6. **Start development servers**
+
    ```bash
    # Start all apps (web + mobile)
    npm run dev
@@ -54,12 +62,14 @@ Ensure you have the following installed:
    ```
 
 7. **Access the application**
+
    - Web: http://localhost:3000
    - Mobile: Scan QR code with Expo Go app
 
 ### Manual Setup (Without Docker)
 
 1. **Install PostgreSQL**
+
    ```bash
    # macOS
    brew install postgresql@14
@@ -71,11 +81,13 @@ Ensure you have the following installed:
    ```
 
 2. **Create database**
+
    ```bash
    createdb techforum
    ```
 
 3. **Install Redis** (optional)
+
    ```bash
    # macOS
    brew install redis
@@ -178,6 +190,7 @@ npm run db:studio
 tRPC provides end-to-end type safety. Here's how to add a new API endpoint:
 
 1. **Create a router** (when implemented)
+
    ```typescript
    // packages/api/src/routers/thread.ts
    import { z } from 'zod';
@@ -215,6 +228,7 @@ tRPC provides end-to-end type safety. Here's how to add a new API endpoint:
    ```
 
 2. **Use in client**
+
    ```typescript
    // Client component
    'use client';
@@ -560,6 +574,7 @@ chore: update dependencies
 
 1. **Browser DevTools**: Use Chrome/Firefox DevTools
 2. **VS Code Debugger**: 
+
    ```json
    // .vscode/launch.json
    {

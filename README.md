@@ -11,6 +11,7 @@ A modern, production-ready forum application built with cutting-edge technologie
 **TechForum is now fully functional** with 60+ files created, 35+ API endpoints, and comprehensive documentation. See [`COMPLETION_SUMMARY.md`](./COMPLETION_SUMMARY.md) for full details.
 
 ### Quick Start (5 minutes)
+
 ```bash
 ./setup.sh              # Automated setup
 cd apps/web && npm run dev  # Start web app
@@ -21,6 +22,7 @@ See [`QUICK_START.md`](./QUICK_START.md) for detailed instructions.
 ## 🚀 Tech Stack
 
 ### Frontend
+
 - **Web**: Next.js 14 (App Router), React 18, TypeScript
 - **Mobile**: React Native with Expo
 - **UI**: TailwindCSS, shadcn/ui, Radix UI
@@ -28,6 +30,7 @@ See [`QUICK_START.md`](./QUICK_START.md) for detailed instructions.
 - **Forms**: React Hook Form + Zod validation
 
 ### Backend
+
 - **API**: tRPC (type-safe APIs)
 - **Database**: PostgreSQL with Prisma ORM
 - **Authentication**: NextAuth.js (OAuth + credentials)
@@ -36,6 +39,7 @@ See [`QUICK_START.md`](./QUICK_START.md) for detailed instructions.
 - **Caching**: Redis
 
 ### DevOps & Infrastructure
+
 - **Containerization**: Docker & Docker Compose
 - **Deployment**: Vercel (web), EAS (mobile)
 - **CI/CD**: GitHub Actions
@@ -65,6 +69,7 @@ tech-forum/
 ## ✨ Features
 
 ### Core Forum Features
+
 - ✅ User registration & authentication (OAuth + Email)
 - ✅ Multi-category organization (Gaming, Development, Hardware)
 - ✅ Thread creation, posting, and commenting
@@ -80,6 +85,7 @@ tech-forum/
 - ✅ Direct messaging
 
 ### Advanced Features
+
 - ✅ Moderation dashboard
 - ✅ Role-based permissions (Admin, Moderator, User)
 - ✅ Content reporting system
@@ -93,6 +99,7 @@ tech-forum/
 - ✅ PWA support
 
 ### Community Features
+
 - ✅ User following system
 - ✅ Private communities/groups
 - ✅ Event creation & calendar
@@ -103,6 +110,7 @@ tech-forum/
 ## 🚦 Quick Start
 
 ### Prerequisites
+
 - Node.js 18+
 - PostgreSQL 14+
 - Redis (optional, for caching)
@@ -155,6 +163,7 @@ npm run dev:mobile       # Mobile only
 ## 🔐 Environment Variables
 
 See `.env.example` for required environment variables:
+
 - Database configuration
 - Authentication providers (Google, GitHub, Discord)
 - S3/Cloudinary credentials
@@ -200,6 +209,7 @@ npm start                 # Start Expo
 6. **shadcn/ui**: Customizable, accessible components
 
 ### Performance Optimizations
+
 - Server-side rendering (SSR)
 - Static generation where possible
 - Image optimization (Next.js Image)
@@ -209,6 +219,7 @@ npm start                 # Start Expo
 - CDN for static assets
 
 ### Security Features
+
 - CSRF protection
 - Rate limiting
 - XSS prevention

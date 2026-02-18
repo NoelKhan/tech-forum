@@ -67,6 +67,7 @@ NEXT_PUBLIC_SENTRY_DSN="your-sentry-dsn"
 ### Option 1: Automatic Deployment
 
 1. **Connect GitHub Repository**
+
    ```bash
    # Push code to GitHub
    git init
@@ -78,6 +79,7 @@ NEXT_PUBLIC_SENTRY_DSN="your-sentry-dsn"
    ```
 
 2. **Deploy on Vercel**
+
    - Visit [vercel.com](https://vercel.com)
    - Click "Import Project"
    - Select your GitHub repository
@@ -90,6 +92,7 @@ NEXT_PUBLIC_SENTRY_DSN="your-sentry-dsn"
    - Click "Deploy"
 
 3. **Configure Database**
+
    ```bash
    # Run migrations
    npx prisma migrate deploy
@@ -101,18 +104,21 @@ NEXT_PUBLIC_SENTRY_DSN="your-sentry-dsn"
 ### Option 2: Manual Deployment
 
 1. **Build the Application**
+
    ```bash
    npm install
    npm run build:web
    ```
 
 2. **Deploy to Server**
+
    ```bash
    # Example: Deploy to DigitalOcean, AWS EC2, etc.
    rsync -avz apps/web/.next/ user@server:/var/www/techforum/
    ```
 
 3. **Configure Nginx**
+
    ```nginx
    server {
        listen 80;
@@ -130,6 +136,7 @@ NEXT_PUBLIC_SENTRY_DSN="your-sentry-dsn"
    ```
 
 4. **Start with PM2**
+
    ```bash
    pm2 start npm --name "techforum" -- start
    pm2 save
@@ -156,6 +163,7 @@ eas build:configure
 ### 2. Configure Build
 
 Update `eas.json`:
+
 ```json
 {
   "build": {
@@ -196,11 +204,13 @@ Update `eas.json`:
 ### 3. Build for Production
 
 **iOS:**
+
 ```bash
 eas build --platform ios --profile production
 ```
 
 **Android:**
+
 ```bash
 eas build --platform android --profile production
 ```
@@ -208,11 +218,13 @@ eas build --platform android --profile production
 ### 4. Submit to App Stores
 
 **iOS (TestFlight):**
+
 ```bash
 eas submit --platform ios
 ```
 
 **Android (Google Play):**
+
 ```bash
 eas submit --platform android
 ```
@@ -222,16 +234,19 @@ eas submit --platform android
 ### Production Migration Strategy
 
 1. **Backup Database**
+
    ```bash
    pg_dump -h hostname -U username dbname > backup.sql
    ```
 
 2. **Run Migrations**
+
    ```bash
    npx prisma migrate deploy
    ```
 
 3. **Verify Migration**
+
    ```bash
    npx prisma studio
    ```
@@ -269,11 +284,13 @@ docker run -d \
 ### AWS S3
 
 1. **Create S3 Bucket**
+
    ```bash
    aws s3 mb s3://techforum-production
    ```
 
 2. **Configure CORS**
+
    ```json
    {
      "CORSRules": [{
@@ -286,6 +303,7 @@ docker run -d \
    ```
 
 3. **Create IAM User**
+
    - Attach policy: AmazonS3FullAccess
    - Generate access keys
 
@@ -300,17 +318,20 @@ docker run -d \
 ### Sentry
 
 1. **Create Sentry Project**
+
    - Visit [sentry.io](https://sentry.io)
    - Create new project (Next.js)
    - Copy DSN
 
 2. **Configure Sentry**
+
    ```bash
    npm install @sentry/nextjs
    npx @sentry/wizard -i nextjs
    ```
 
 3. **Add to Environment**
+
    ```bash
    SENTRY_DSN="your-sentry-dsn"
    ```
@@ -322,9 +343,11 @@ Already included with Vercel deployment. View analytics in Vercel dashboard.
 ## SSL/TLS Certificate
 
 ### Vercel (Automatic)
+
 SSL is automatically provisioned for custom domains.
 
 ### Manual (Let's Encrypt)
+
 ```bash
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 ```
@@ -372,6 +395,7 @@ const prisma = new PrismaClient({
 ```
 
 Use PgBouncer for production:
+
 ```bash
 DATABASE_URL="postgresql://user:password@pgbouncer:6432/techforum"
 ```
@@ -386,6 +410,7 @@ DATABASE_URL="postgresql://user:password@pgbouncer:6432/techforum"
 ```
 
 ### Backup Retention
+
 - Daily backups: Keep for 7 days
 - Weekly backups: Keep for 4 weeks
 - Monthly backups: Keep for 12 months
@@ -395,11 +420,13 @@ DATABASE_URL="postgresql://user:password@pgbouncer:6432/techforum"
 ### Application Rollback
 
 **Vercel:**
+
 1. Go to Deployments
 2. Find previous working deployment
 3. Click "Promote to Production"
 
 **Manual:**
+
 ```bash
 git revert HEAD
 git push
@@ -445,19 +472,23 @@ curl https://yourdomain.com/api/health
 ### Common Issues
 
 1. **Build Fails**
+
    - Check Node version (must be 18+)
    - Clear `.next` and `node_modules`, reinstall
 
 2. **Database Connection Issues**
+
    - Verify DATABASE_URL format
    - Check firewall rules
    - Ensure SSL is configured if required
 
 3. **NextAuth Errors**
+
    - Verify NEXTAUTH_URL matches deployment URL
    - Check OAuth redirect URIs
 
 4. **Mobile App Crashes**
+
    - Check EAS build logs
    - Verify API_URL is correct
    - Test on physical device
@@ -479,6 +510,7 @@ curl https://yourdomain.com/api/health
 ## Support
 
 For deployment issues:
+
 - Check [Vercel Documentation](https://vercel.com/docs)
 - Review [EAS Documentation](https://docs.expo.dev/eas/)
 - Contact support: support@techforum.com

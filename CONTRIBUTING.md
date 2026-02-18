@@ -15,6 +15,7 @@ Thank you for your interest in contributing to TechForum! This document provides
 
 1. Check if the bug has already been reported in Issues
 2. If not, create a new issue with:
+
    - Clear title and description
    - Steps to reproduce
    - Expected vs actual behavior
@@ -25,6 +26,7 @@ Thank you for your interest in contributing to TechForum! This document provides
 
 1. Check if the feature has been requested
 2. Create a new issue with:
+
    - Clear description of the feature
    - Use cases and benefits
    - Possible implementation approach
@@ -33,20 +35,25 @@ Thank you for your interest in contributing to TechForum! This document provides
 
 1. **Fork the repository**
 2. **Create a feature branch**
+
    ```bash
    git checkout -b feature/amazing-feature
    ```
 
 3. **Make your changes**
+
    - Follow the code style
    - Add tests for new features
    - Update documentation
 
 4. **Commit your changes**
+
    ```bash
    git commit -m "feat: add amazing feature"
    ```
+
    Use [Conventional Commits](https://www.conventionalcommits.org/):
+
    - `feat`: New feature
    - `fix`: Bug fix
    - `docs`: Documentation changes
@@ -56,11 +63,13 @@ Thank you for your interest in contributing to TechForum! This document provides
    - `chore`: Maintenance tasks
 
 5. **Push to your fork**
+
    ```bash
    git push origin feature/amazing-feature
    ```
 
 6. **Open a Pull Request**
+
    - Describe what you changed and why
    - Link related issues
    - Request review
@@ -105,6 +114,7 @@ npm run test
 ## Questions?
 
 Feel free to ask questions in:
+
 - GitHub Discussions
 - Discord community
 - Issue comments

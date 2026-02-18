@@ -40,6 +40,7 @@ open http://localhost:3000
 ## ✨ What Works
 
 ### Core Features ✅
+
 - Thread creation & browsing
 - Post replies & comments
 - User profiles
@@ -50,6 +51,7 @@ open http://localhost:3000
 - Authentication
 
 ### Admin Features ✅
+
 - Category management
 - Content moderation
 - Role-based access

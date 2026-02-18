@@ -51,6 +51,7 @@ trpc.user.getProfile.useQuery({ username: string });
 ```
 
 **Response:**
+
 ```typescript
 {
   id: string;
@@ -75,6 +76,7 @@ trpc.user.updateProfile.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   bio?: string;
@@ -90,6 +92,7 @@ trpc.user.follow.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   userId: string;
@@ -105,6 +108,7 @@ trpc.category.list.useQuery();
 ```
 
 **Response:**
+
 ```typescript
 Array<{
   id: string;
@@ -139,6 +143,7 @@ trpc.thread.list.useQuery({
 ```
 
 **Response:**
+
 ```typescript
 {
   items: Array<{
@@ -174,6 +179,7 @@ trpc.thread.getBySlug.useQuery({ slug: string });
 ```
 
 **Response:**
+
 ```typescript
 {
   id: string;
@@ -220,6 +226,7 @@ trpc.thread.create.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   title: string; // min: 1, max: 200
@@ -236,6 +243,7 @@ trpc.thread.update.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   id: string;
@@ -252,6 +260,7 @@ trpc.thread.delete.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   id: string;
@@ -267,6 +276,7 @@ trpc.post.create.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   threadId: string;
@@ -281,6 +291,7 @@ trpc.post.update.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   id: string;
@@ -295,6 +306,7 @@ trpc.post.delete.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   id: string;
@@ -310,6 +322,7 @@ trpc.comment.create.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   postId: string;
@@ -327,6 +340,7 @@ trpc.vote.create.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   postId: string;
@@ -341,6 +355,7 @@ trpc.vote.delete.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   postId: string;
@@ -356,6 +371,7 @@ trpc.bookmark.toggle.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   threadId: string;
@@ -380,6 +396,7 @@ trpc.notification.list.useQuery({
 ```
 
 **Response:**
+
 ```typescript
 Array<{
   id: string;
@@ -399,6 +416,7 @@ trpc.notification.markAsRead.useMutation();
 ```
 
 **Input:**
+
 ```typescript
 {
   id: string;
@@ -424,6 +442,7 @@ trpc.search.query.useQuery({
 ```
 
 **Response:**
+
 ```typescript
 {
   threads: Array<Thread>;
