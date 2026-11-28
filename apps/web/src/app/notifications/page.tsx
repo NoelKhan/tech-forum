@@ -2,9 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Avatar } from '@/components/ui/avatar';
 import {
   Bell,
   MessageSquare,
@@ -19,6 +16,9 @@ import {
   Filter,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Avatar } from '@/components/ui/avatar';
 
 type NotificationType = 'all' | 'mentions' | 'replies' | 'follows' | 'likes';
 
@@ -122,9 +122,7 @@ export default function NotificationsPage() {
   });
 
   const markAsRead = (id: string) => {
-    setNotifications(
-      notifications.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
+    setNotifications(notifications.map((n) => (n.id === id ? { ...n, read: true } : n)));
   };
 
   const markAllAsRead = () => {
@@ -146,9 +144,7 @@ export default function NotificationsPage() {
         <div className="flex items-center gap-4">
           <h1 className="text-3xl font-bold">Notifications</h1>
           {unreadCount > 0 && (
-            <span className="bg-primary text-primary-foreground text-sm px-2 py-1 rounded-full">
-              {unreadCount} new
-            </span>
+            <span className="bg-primary text-primary-foreground text-sm px-2 py-1 rounded-full">{unreadCount} new</span>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -191,9 +187,7 @@ export default function NotificationsPage() {
           <Bell className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
           <h2 className="text-xl font-semibold mb-2">No notifications</h2>
           <p className="text-muted-foreground">
-            {filter === 'all'
-              ? "You're all caught up!"
-              : `No ${filter} notifications`}
+            {filter === 'all' ? "You're all caught up!" : `No ${filter} notifications`}
           </p>
         </Card>
       ) : (
@@ -201,36 +195,24 @@ export default function NotificationsPage() {
           {filteredNotifications.map((notification) => (
             <Card
               key={notification.id}
-              className={`p-4 transition-all ${
-                !notification.read ? 'bg-primary/5 border-primary/20' : ''
-              }`}
+              className={`p-4 transition-all ${!notification.read ? 'bg-primary/5 border-primary/20' : ''}`}
             >
               <div className="flex items-start gap-4">
                 {/* Icon */}
-                <div
-                  className={`p-2 rounded-full ${getNotificationColor(
-                    notification.type
-                  )}`}
-                >
+                <div className={`p-2 rounded-full ${getNotificationColor(notification.type)}`}>
                   {getNotificationIcon(notification.type)}
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm">
-                    <Link
-                      href={`/users/${notification.actor.username}`}
-                      className="font-semibold hover:underline"
-                    >
+                    <Link href={`/users/${notification.actor.username}`} className="font-semibold hover:underline">
                       @{notification.actor.username}
                     </Link>{' '}
                     {notification.message}{' '}
                     {notification.target && (
-                      <Link
-                        href={notification.targetUrl}
-                        className="font-medium hover:underline text-primary"
-                      >
-                        "{notification.target}"
+                      <Link href={notification.targetUrl} className="font-medium hover:underline text-primary">
+                        &quot;{notification.target}&quot;
                       </Link>
                     )}
                   </p>

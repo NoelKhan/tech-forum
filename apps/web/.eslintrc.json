@@ -1,0 +1,18 @@
+{
+  "root": true,
+  "extends": ["next"],
+  "rules": {
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "import/order": [
+      "warn",
+      {
+        "groups": ["builtin", "external", "internal"]
+      }
+    ]
+  }
+}

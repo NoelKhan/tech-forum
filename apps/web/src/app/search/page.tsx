@@ -1,27 +1,25 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { formatDistanceToNow } from 'date-fns';
+import { Search, MessageSquare, Folder, User } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { formatDistanceToNow } from 'date-fns';
-import { Search, MessageSquare, Folder, User } from 'lucide-react';
 
 type SearchType = 'all' | 'threads' | 'categories' | 'users';
 
-export default function SearchPage() {
+function SearchResults() {
   const searchParams = useSearchParams();
   const query = searchParams.get('q') || '';
   const [searchType, setSearchType] = useState<SearchType>('all');
   const [searchInput, setSearchInput] = useState(query);
 
   // Fetch threads
-  const threadsQuery = trpc.thread.getAll.useQuery(
-    { limit: 10 }
-  );
+  const threadsQuery = trpc.thread.getAll.useQuery({ limit: 10 });
 
   // Fetch categories
   const categoriesQuery = trpc.category.getAll.useQuery(undefined);
@@ -30,14 +28,16 @@ export default function SearchPage() {
   const categories = categoriesQuery.data ?? [];
 
   // Filter results based on search query
-  const filteredThreads = threads.filter((thread: any) =>
-    thread.title?.toLowerCase().includes(query.toLowerCase()) ||
-    thread.content?.toLowerCase().includes(query.toLowerCase())
+  const filteredThreads = threads.filter(
+    (thread: any) =>
+      thread.title?.toLowerCase().includes(query.toLowerCase()) ||
+      thread.content?.toLowerCase().includes(query.toLowerCase())
   );
 
-  const filteredCategories = categories.filter((category: any) =>
-    category.name?.toLowerCase().includes(query.toLowerCase()) ||
-    category.description?.toLowerCase().includes(query.toLowerCase())
+  const filteredCategories = categories.filter(
+    (category: any) =>
+      category.name?.toLowerCase().includes(query.toLowerCase()) ||
+      category.description?.toLowerCase().includes(query.toLowerCase())
   );
 
   const isLoading = threadsQuery.isLoading || categoriesQuery.isLoading;
@@ -47,7 +47,7 @@ export default function SearchPage() {
       {/* Search Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-4">Search</h1>
-        <form 
+        <form
           onSubmit={(e) => {
             e.preventDefault();
             window.location.href = `/search?q=${encodeURIComponent(searchInput)}`;
@@ -85,11 +85,7 @@ export default function SearchPage() {
         ))}
       </div>
 
-      {query && (
-        <p className="text-muted-foreground mb-6">
-          Showing results for "{query}"
-        </p>
-      )}
+      {query && <p className="text-muted-foreground mb-6">Showing results for &quot;{query}&quot;</p>}
 
       {isLoading ? (
         <div className="flex items-center justify-center min-h-[200px]">
@@ -109,9 +105,7 @@ export default function SearchPage() {
                   <Card key={thread.id} className="hover:shadow-md transition-shadow">
                     <CardHeader className="pb-2">
                       <Link href={`/threads/${thread.slug}`}>
-                        <CardTitle className="text-lg hover:text-primary transition-colors">
-                          {thread.title}
-                        </CardTitle>
+                        <CardTitle className="text-lg hover:text-primary transition-colors">{thread.title}</CardTitle>
                       </Link>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <span>by {thread.author?.username}</span>
@@ -120,9 +114,7 @@ export default function SearchPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground line-clamp-2">
-                        {thread.content?.slice(0, 150)}...
-                      </p>
+                      <p className="text-muted-foreground line-clamp-2">{thread.content?.slice(0, 150)}...</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -148,12 +140,8 @@ export default function SearchPage() {
                         </div>
                       </CardHeader>
                       <CardContent>
-                        <p className="text-muted-foreground text-sm line-clamp-2">
-                          {category.description}
-                        </p>
-                        <p className="text-sm mt-2">
-                          {category._count?.threads || 0} threads
-                        </p>
+                        <p className="text-muted-foreground text-sm line-clamp-2">{category.description}</p>
+                        <p className="text-sm mt-2">{category._count?.threads || 0} threads</p>
                       </CardContent>
                     </Card>
                   </Link>
@@ -165,10 +153,8 @@ export default function SearchPage() {
           {/* No Results */}
           {!isLoading && query && filteredThreads.length === 0 && filteredCategories.length === 0 && (
             <Card className="p-8 text-center">
-              <p className="text-muted-foreground mb-4">No results found for "{query}"</p>
-              <p className="text-sm text-muted-foreground">
-                Try different keywords or browse our categories
-              </p>
+              <p className="text-muted-foreground mb-4">No results found for &quot;{query}&quot;</p>
+              <p className="text-sm text-muted-foreground">Try different keywords or browse our categories</p>
               <Button asChild className="mt-4">
                 <Link href="/categories">Browse Categories</Link>
               </Button>
@@ -185,5 +171,14 @@ export default function SearchPage() {
         </div>
       )}
     </div>
+  );
+}
+
+// useSearchParams() needs a Suspense boundary so the page can be prerendered.
+export default function SearchPage() {
+  return (
+    <Suspense fallback={null}>
+      <SearchResults />
+    </Suspense>
   );
 }

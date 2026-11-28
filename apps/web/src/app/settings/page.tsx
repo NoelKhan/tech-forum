@@ -3,19 +3,10 @@
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
+import { User, Bell, Lock, Palette, Shield, Settings as SettingsIcon, Save, Camera } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import {
-  User,
-  Bell,
-  Lock,
-  Palette,
-  Shield,
-  Settings as SettingsIcon,
-  Save,
-  Camera,
-} from 'lucide-react';
 
 type SettingsTab = 'profile' | 'account' | 'notifications' | 'appearance' | 'privacy';
 
@@ -95,9 +86,7 @@ export default function SettingsPage() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <Card className="p-12 text-center">
           <h1 className="text-2xl font-bold mb-4">Please sign in</h1>
-          <p className="mb-6 text-muted-foreground">
-            You need to be signed in to access settings
-          </p>
+          <p className="mb-6 text-muted-foreground">You need to be signed in to access settings</p>
           <Link href="/auth/signin">
             <Button>Sign In</Button>
           </Link>
@@ -121,11 +110,7 @@ export default function SettingsPage() {
         <h1 className="text-4xl font-bold">Settings</h1>
       </div>
 
-      {successMessage && (
-        <div className="mb-6 p-4 bg-green-100 text-green-700 rounded-lg">
-          {successMessage}
-        </div>
-      )}
+      {successMessage && <div className="mb-6 p-4 bg-green-100 text-green-700 rounded-lg">{successMessage}</div>}
 
       <div className="flex flex-col md:flex-row gap-8">
         {/* Sidebar */}
@@ -136,9 +121,7 @@ export default function SettingsPage() {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
-                  activeTab === tab.id
-                    ? 'bg-primary text-primary-foreground'
-                    : 'hover:bg-muted'
+                  activeTab === tab.id ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
                 }`}
               >
                 <tab.icon className="w-5 h-5" />
@@ -155,12 +138,10 @@ export default function SettingsPage() {
             {activeTab === 'profile' && (
               <div>
                 <h2 className="text-2xl font-bold mb-6">Profile Settings</h2>
-                
+
                 {/* Avatar */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-2">
-                    Profile Picture
-                  </label>
+                  <label className="block text-sm font-medium mb-2">Profile Picture</label>
                   <div className="flex items-center gap-4">
                     <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center">
                       <User className="w-10 h-10 text-muted-foreground" />
@@ -174,9 +155,7 @@ export default function SettingsPage() {
 
                 {/* Name */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-2">
-                    Display Name
-                  </label>
+                  <label className="block text-sm font-medium mb-2">Display Name</label>
                   <input
                     type="text"
                     value={name}
@@ -188,9 +167,7 @@ export default function SettingsPage() {
 
                 {/* Bio */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-2">
-                    Bio
-                  </label>
+                  <label className="block text-sm font-medium mb-2">Bio</label>
                   <textarea
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
@@ -198,16 +175,12 @@ export default function SettingsPage() {
                     className="w-full p-3 border rounded-lg min-h-[100px] focus:outline-none focus:ring-2 focus:ring-primary"
                     maxLength={500}
                   />
-                  <p className="text-sm text-muted-foreground mt-1">
-                    {bio.length}/500 characters
-                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">{bio.length}/500 characters</p>
                 </div>
 
                 {/* Location */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-2">
-                    Location
-                  </label>
+                  <label className="block text-sm font-medium mb-2">Location</label>
                   <input
                     type="text"
                     value={location}
@@ -219,9 +192,7 @@ export default function SettingsPage() {
 
                 {/* Website */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-2">
-                    Website
-                  </label>
+                  <label className="block text-sm font-medium mb-2">Website</label>
                   <input
                     type="url"
                     value={website}
@@ -245,47 +216,45 @@ export default function SettingsPage() {
 
                 {/* Email */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-2">
-                    Email Address
-                  </label>
+                  <label className="block text-sm font-medium mb-2">Email Address</label>
                   <input
                     type="email"
                     value={session.user?.email || ''}
                     disabled
                     className="w-full p-3 border rounded-lg bg-muted"
                   />
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Email cannot be changed
-                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">Email cannot be changed</p>
                 </div>
 
                 {/* Change Password */}
                 <div className="mb-6 p-4 border rounded-lg">
                   <h3 className="font-semibold mb-2">Change Password</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Update your password to keep your account secure
-                  </p>
+                  <p className="text-sm text-muted-foreground mb-4">Update your password to keep your account secure</p>
                   <Button variant="outline">Change Password</Button>
                 </div>
 
                 {/* Connected Accounts */}
                 <div className="mb-6 p-4 border rounded-lg">
                   <h3 className="font-semibold mb-2">Connected Accounts</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Manage your connected social accounts
-                  </p>
+                  <p className="text-sm text-muted-foreground mb-4">Manage your connected social accounts</p>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between p-2 bg-muted rounded">
                       <span>Google</span>
-                      <Button variant="outline" size="sm">Connect</Button>
+                      <Button variant="outline" size="sm">
+                        Connect
+                      </Button>
                     </div>
                     <div className="flex items-center justify-between p-2 bg-muted rounded">
                       <span>GitHub</span>
-                      <Button variant="outline" size="sm">Connect</Button>
+                      <Button variant="outline" size="sm">
+                        Connect
+                      </Button>
                     </div>
                     <div className="flex items-center justify-between p-2 bg-muted rounded">
                       <span>Discord</span>
-                      <Button variant="outline" size="sm">Connect</Button>
+                      <Button variant="outline" size="sm">
+                        Connect
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -293,9 +262,7 @@ export default function SettingsPage() {
                 {/* Danger Zone */}
                 <div className="p-4 border border-red-200 rounded-lg bg-red-50">
                   <h3 className="font-semibold text-red-700 mb-2">Danger Zone</h3>
-                  <p className="text-sm text-red-600 mb-4">
-                    Permanently delete your account and all associated data
-                  </p>
+                  <p className="text-sm text-red-600 mb-4">Permanently delete your account and all associated data</p>
                   <Button variant="outline" className="border-red-500 text-red-500 hover:bg-red-50">
                     Delete Account
                   </Button>
@@ -313,9 +280,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Email Notifications</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Receive email updates about activity
-                      </p>
+                      <p className="text-sm text-muted-foreground">Receive email updates about activity</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -332,9 +297,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Push Notifications</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Receive push notifications in your browser
-                      </p>
+                      <p className="text-sm text-muted-foreground">Receive push notifications in your browser</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -351,9 +314,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Mentions</h3>
-                      <p className="text-sm text-muted-foreground">
-                        When someone mentions you in a thread
-                      </p>
+                      <p className="text-sm text-muted-foreground">When someone mentions you in a thread</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -370,9 +331,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Replies</h3>
-                      <p className="text-sm text-muted-foreground">
-                        When someone replies to your thread or post
-                      </p>
+                      <p className="text-sm text-muted-foreground">When someone replies to your thread or post</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -389,9 +348,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">New Followers</h3>
-                      <p className="text-sm text-muted-foreground">
-                        When someone follows you
-                      </p>
+                      <p className="text-sm text-muted-foreground">When someone follows you</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -420,16 +377,12 @@ export default function SettingsPage() {
                 <h2 className="text-2xl font-bold mb-6">Appearance Settings</h2>
 
                 <div className="mb-6">
-                  <label className="block text-sm font-medium mb-4">
-                    Theme
-                  </label>
+                  <label className="block text-sm font-medium mb-4">Theme</label>
                   <div className="grid grid-cols-3 gap-4">
                     <button
                       onClick={() => setTheme('LIGHT')}
                       className={`p-4 border rounded-lg text-center transition-colors ${
-                        theme === 'LIGHT'
-                          ? 'border-primary bg-primary/10'
-                          : 'hover:border-primary/50'
+                        theme === 'LIGHT' ? 'border-primary bg-primary/10' : 'hover:border-primary/50'
                       }`}
                     >
                       <div className="w-16 h-12 mx-auto mb-2 rounded bg-white border shadow-sm"></div>
@@ -438,9 +391,7 @@ export default function SettingsPage() {
                     <button
                       onClick={() => setTheme('DARK')}
                       className={`p-4 border rounded-lg text-center transition-colors ${
-                        theme === 'DARK'
-                          ? 'border-primary bg-primary/10'
-                          : 'hover:border-primary/50'
+                        theme === 'DARK' ? 'border-primary bg-primary/10' : 'hover:border-primary/50'
                       }`}
                     >
                       <div className="w-16 h-12 mx-auto mb-2 rounded bg-gray-800 border shadow-sm"></div>
@@ -449,9 +400,7 @@ export default function SettingsPage() {
                     <button
                       onClick={() => setTheme('SYSTEM')}
                       className={`p-4 border rounded-lg text-center transition-colors ${
-                        theme === 'SYSTEM'
-                          ? 'border-primary bg-primary/10'
-                          : 'hover:border-primary/50'
+                        theme === 'SYSTEM' ? 'border-primary bg-primary/10' : 'hover:border-primary/50'
                       }`}
                     >
                       <div className="w-16 h-12 mx-auto mb-2 rounded bg-gradient-to-r from-white to-gray-800 border shadow-sm"></div>
@@ -479,9 +428,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Show Online Status</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Let others see when you're online
-                      </p>
+                      <p className="text-sm text-muted-foreground">Let others see when you&apos;re online</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -498,9 +445,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Allow Direct Messages</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Allow other users to send you direct messages
-                      </p>
+                      <p className="text-sm text-muted-foreground">Allow other users to send you direct messages</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -517,9 +462,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <h3 className="font-semibold">Show Activity</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Show your recent activity on your profile
-                      </p>
+                      <p className="text-sm text-muted-foreground">Show your recent activity on your profile</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -535,9 +478,7 @@ export default function SettingsPage() {
                   {/* Blocked Users */}
                   <div className="p-4 border rounded-lg">
                     <h3 className="font-semibold mb-2">Blocked Users</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Manage users you've blocked
-                    </p>
+                    <p className="text-sm text-muted-foreground mb-4">Manage users you&apos;ve blocked</p>
                     <Button variant="outline">Manage Blocked Users</Button>
                   </div>
                 </div>
