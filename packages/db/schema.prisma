@@ -172,12 +172,16 @@ model Thread {
   views       Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  isEdited    Boolean  @default(false)
+  editedAt    DateTime?
+  lastActivityAt DateTime @default(now()) // bumped when someone replies
   
   category    Category   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   author      User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
   posts       Post[]
   tags        ThreadTag[]
   bookmarks   Bookmark[]
+  votes       Vote[]
   
   @@index([categoryId])
   @@index([authorId])
@@ -214,6 +218,8 @@ model Comment {
   authorId    String
   content     String   @db.Text
   parentId    String?  // For nested comments
+  isEdited    Boolean  @default(false)
+  editedAt    DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   
@@ -221,6 +227,7 @@ model Comment {
   author      User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
   parent      Comment?  @relation("CommentReplies", fields: [parentId], references: [id])
   replies     Comment[] @relation("CommentReplies")
+  votes       Vote[]
   
   @@index([postId])
   @@index([authorId])
@@ -268,18 +275,27 @@ model Attachment {
 // ENGAGEMENT & SOCIAL
 // ============================================
 
+// A vote targets exactly one thread, post or comment; the others stay null.
 model Vote {
   id        String   @id @default(cuid())
   userId    String
-  postId    String
+  threadId  String?
+  postId    String?
+  commentId String?
   value     Int      // 1 for upvote, -1 for downvote
   createdAt DateTime @default(now())
   
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  thread    Thread?  @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  post      Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment   Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
   
+  @@unique([userId, threadId])
   @@unique([userId, postId])
+  @@unique([userId, commentId])
+  @@index([threadId])
   @@index([postId])
+  @@index([commentId])
 }
 
 model Bookmark {

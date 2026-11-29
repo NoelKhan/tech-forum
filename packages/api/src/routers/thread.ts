@@ -1,19 +1,22 @@
 import { z } from 'zod';
-import { router, publicProcedure, protectedProcedure } from '../trpc';
 import { TRPCError } from '@trpc/server';
+import { router, publicProcedure, protectedProcedure } from '../trpc';
+import { flattenTags, publicUserSelect, tagLinks, tagSelect, voteValue } from './shared';
 
 export const threadRouter = router({
   /**
    * Get all threads with pagination and filtering
    */
   getAll: publicProcedure
-    .input(z.object({
-      limit: z.number().min(1).max(100).default(20),
-      cursor: z.string().optional(),
-      categoryId: z.string().optional(),
-      tagId: z.string().optional(),
-      sort: z.enum(['recent', 'popular', 'trending']).default('recent'),
-    }))
+    .input(
+      z.object({
+        limit: z.number().min(1).max(100).default(20),
+        cursor: z.string().optional(),
+        categoryId: z.string().optional(),
+        tagId: z.string().optional(),
+        sort: z.enum(['recent', 'popular', 'trending']).default('recent'),
+      })
+    )
     .query(async ({ ctx, input }) => {
       const whereClause: any = {
         isPinned: false,
@@ -27,7 +30,7 @@ export const threadRouter = router({
       if (input.tagId) {
         whereClause.tags = {
           some: {
-            id: input.tagId,
+            tagId: input.tagId,
           },
         };
       }
@@ -50,7 +53,7 @@ export const threadRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
@@ -62,13 +65,7 @@ export const threadRouter = router({
               color: true,
             },
           },
-          tags: {
-            select: {
-              id: true,
-              name: true,
-              slug: true,
-            },
-          },
+          tags: tagSelect,
           _count: {
             select: {
               posts: true,
@@ -86,7 +83,7 @@ export const threadRouter = router({
       }
 
       return {
-        threads,
+        threads: threads.map(flattenTags),
         nextCursor,
       };
     }),
@@ -95,10 +92,12 @@ export const threadRouter = router({
    * Get thread by ID or slug
    */
   getById: publicProcedure
-    .input(z.object({
-      id: z.string().optional(),
-      slug: z.string().optional(),
-    }))
+    .input(
+      z.object({
+        id: z.string().optional(),
+        slug: z.string().optional(),
+      })
+    )
     .query(async ({ ctx, input }) => {
       if (!input.id && !input.slug) {
         throw new TRPCError({
@@ -115,7 +114,7 @@ export const threadRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
               reputation: true,
             },
@@ -129,13 +128,7 @@ export const threadRouter = router({
               description: true,
             },
           },
-          tags: {
-            select: {
-              id: true,
-              name: true,
-              slug: true,
-            },
-          },
+          tags: tagSelect,
           _count: {
             select: {
               posts: true,
@@ -159,26 +152,30 @@ export const threadRouter = router({
         data: { views: { increment: 1 } },
       });
 
-      return thread;
+      return flattenTags(thread);
     }),
 
   /**
    * Create a new thread
    */
   create: protectedProcedure
-    .input(z.object({
-      title: z.string().min(5).max(200),
-      content: z.string().min(10).max(50000),
-      categoryId: z.string(),
-      tagIds: z.array(z.string()).max(5).optional(),
-    }))
+    .input(
+      z.object({
+        title: z.string().min(5).max(200),
+        content: z.string().min(10).max(50000),
+        categoryId: z.string(),
+        tagIds: z.array(z.string()).max(5).optional(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       // Generate slug from title
-      const slug = input.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-        + '-' + Math.random().toString(36).substring(2, 9);
+      const slug =
+        input.title
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') +
+        '-' +
+        Math.random().toString(36).substring(2, 9);
 
       const thread = await ctx.prisma.thread.create({
         data: {
@@ -187,11 +184,7 @@ export const threadRouter = router({
           slug,
           authorId: ctx.session.user.id,
           categoryId: input.categoryId,
-          tags: input.tagIds
-            ? {
-                connect: input.tagIds.map((id) => ({ id })),
-              }
-            : undefined,
+          tags: input.tagIds ? { create: tagLinks(input.tagIds) } : undefined,
         },
         include: {
           author: {
@@ -199,29 +192,31 @@ export const threadRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
           category: true,
-          tags: true,
+          tags: tagSelect,
         },
       });
 
-      return thread;
+      return flattenTags(thread);
     }),
 
   /**
    * Update a thread
    */
   update: protectedProcedure
-    .input(z.object({
-      id: z.string(),
-      title: z.string().min(5).max(200).optional(),
-      content: z.string().min(10).max(50000).optional(),
-      categoryId: z.string().optional(),
-      tagIds: z.array(z.string()).max(5).optional(),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+        title: z.string().min(5).max(200).optional(),
+        content: z.string().min(10).max(50000).optional(),
+        categoryId: z.string().optional(),
+        tagIds: z.array(z.string()).max(5).optional(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const thread = await ctx.prisma.thread.findUnique({
         where: { id: input.id },
@@ -247,32 +242,29 @@ export const threadRouter = router({
           title: input.title,
           content: input.content,
           categoryId: input.categoryId,
-          tags: input.tagIds
-            ? {
-                set: [],
-                connect: input.tagIds.map((id) => ({ id })),
-              }
-            : undefined,
+          tags: input.tagIds ? { deleteMany: {}, create: tagLinks(input.tagIds) } : undefined,
           isEdited: true,
           editedAt: new Date(),
         },
         include: {
-          author: true,
+          author: { select: publicUserSelect },
           category: true,
-          tags: true,
+          tags: tagSelect,
         },
       });
 
-      return updatedThread;
+      return flattenTags(updatedThread);
     }),
 
   /**
    * Delete a thread
    */
   delete: protectedProcedure
-    .input(z.object({
-      id: z.string(),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const thread = await ctx.prisma.thread.findUnique({
         where: { id: input.id },
@@ -304,11 +296,14 @@ export const threadRouter = router({
    * Vote on a thread
    */
   vote: protectedProcedure
-    .input(z.object({
-      threadId: z.string(),
-      value: z.enum(['UP', 'DOWN']),
-    }))
+    .input(
+      z.object({
+        threadId: z.string(),
+        value: z.enum(['UP', 'DOWN']),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
+      const value = voteValue(input.value);
       const existingVote = await ctx.prisma.vote.findUnique({
         where: {
           userId_threadId: {
@@ -319,7 +314,7 @@ export const threadRouter = router({
       });
 
       if (existingVote) {
-        if (existingVote.value === input.value) {
+        if (existingVote.value === value) {
           // Remove vote if clicking same button
           await ctx.prisma.vote.delete({
             where: { id: existingVote.id },
@@ -329,7 +324,7 @@ export const threadRouter = router({
           // Update vote
           await ctx.prisma.vote.update({
             where: { id: existingVote.id },
-            data: { value: input.value },
+            data: { value },
           });
           return { success: true, action: 'updated' };
         }
@@ -339,7 +334,7 @@ export const threadRouter = router({
           data: {
             userId: ctx.session.user.id,
             threadId: input.threadId,
-            value: input.value,
+            value,
           },
         });
         return { success: true, action: 'created' };
@@ -350,9 +345,11 @@ export const threadRouter = router({
    * Bookmark a thread
    */
   bookmark: protectedProcedure
-    .input(z.object({
-      threadId: z.string(),
-    }))
+    .input(
+      z.object({
+        threadId: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const existingBookmark = await ctx.prisma.bookmark.findUnique({
         where: {

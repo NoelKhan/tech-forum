@@ -1,18 +1,21 @@
 import { z } from 'zod';
-import { router, publicProcedure, protectedProcedure } from '../trpc';
 import { TRPCError } from '@trpc/server';
+import { router, publicProcedure, protectedProcedure } from '../trpc';
+import { publicUserSelect, voteValue } from './shared';
 
 export const postRouter = router({
   /**
    * Get posts for a thread
    */
   getByThread: publicProcedure
-    .input(z.object({
-      threadId: z.string(),
-      limit: z.number().min(1).max(100).default(20),
-      cursor: z.string().optional(),
-      sort: z.enum(['recent', 'popular']).default('recent'),
-    }))
+    .input(
+      z.object({
+        threadId: z.string(),
+        limit: z.number().min(1).max(100).default(20),
+        cursor: z.string().optional(),
+        sort: z.enum(['recent', 'popular']).default('recent'),
+      })
+    )
     .query(async ({ ctx, input }) => {
       let orderBy: any = { createdAt: 'asc' };
       if (input.sort === 'popular') {
@@ -30,7 +33,7 @@ export const postRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
               reputation: true,
             },
@@ -60,9 +63,11 @@ export const postRouter = router({
    * Get post by ID
    */
   getById: publicProcedure
-    .input(z.object({
-      id: z.string(),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+      })
+    )
     .query(async ({ ctx, input }) => {
       const post = await ctx.prisma.post.findUnique({
         where: { id: input.id },
@@ -72,7 +77,7 @@ export const postRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
               reputation: true,
             },
@@ -107,10 +112,12 @@ export const postRouter = router({
    * Create a new post
    */
   create: protectedProcedure
-    .input(z.object({
-      threadId: z.string(),
-      content: z.string().min(1).max(50000),
-    }))
+    .input(
+      z.object({
+        threadId: z.string(),
+        content: z.string().min(1).max(50000),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       // Check if thread exists and is not locked
       const thread = await ctx.prisma.thread.findUnique({
@@ -143,7 +150,7 @@ export const postRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
@@ -163,10 +170,12 @@ export const postRouter = router({
    * Update a post
    */
   update: protectedProcedure
-    .input(z.object({
-      id: z.string(),
-      content: z.string().min(1).max(50000),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+        content: z.string().min(1).max(50000),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const post = await ctx.prisma.post.findUnique({
         where: { id: input.id },
@@ -202,7 +211,7 @@ export const postRouter = router({
           editedAt: new Date(),
         },
         include: {
-          author: true,
+          author: { select: publicUserSelect },
         },
       });
 
@@ -213,9 +222,11 @@ export const postRouter = router({
    * Delete a post
    */
   delete: protectedProcedure
-    .input(z.object({
-      id: z.string(),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const post = await ctx.prisma.post.findUnique({
         where: { id: input.id },
@@ -247,11 +258,14 @@ export const postRouter = router({
    * Vote on a post
    */
   vote: protectedProcedure
-    .input(z.object({
-      postId: z.string(),
-      value: z.enum(['UP', 'DOWN']),
-    }))
+    .input(
+      z.object({
+        postId: z.string(),
+        value: z.enum(['UP', 'DOWN']),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
+      const value = voteValue(input.value);
       const existingVote = await ctx.prisma.vote.findUnique({
         where: {
           userId_postId: {
@@ -262,7 +276,7 @@ export const postRouter = router({
       });
 
       if (existingVote) {
-        if (existingVote.value === input.value) {
+        if (existingVote.value === value) {
           // Remove vote
           await ctx.prisma.vote.delete({
             where: { id: existingVote.id },
@@ -272,7 +286,7 @@ export const postRouter = router({
           // Update vote
           await ctx.prisma.vote.update({
             where: { id: existingVote.id },
-            data: { value: input.value },
+            data: { value },
           });
           return { success: true, action: 'updated' };
         }
@@ -282,7 +296,7 @@ export const postRouter = router({
           data: {
             userId: ctx.session.user.id,
             postId: input.postId,
-            value: input.value,
+            value,
           },
         });
         return { success: true, action: 'created' };

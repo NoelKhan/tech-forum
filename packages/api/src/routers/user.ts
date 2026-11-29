@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { router, publicProcedure, protectedProcedure } from '../trpc';
 import { TRPCError } from '@trpc/server';
+import { router, publicProcedure, protectedProcedure } from '../trpc';
+import { flattenTags, tagSelect } from './shared';
 
 export const userRouter = router({
   /**
@@ -29,17 +30,20 @@ export const userRouter = router({
       });
     }
 
-    return user;
+    const { password: _password, ...self } = user;
+    return self;
   }),
 
   /**
    * Get user by ID or username
    */
   getById: publicProcedure
-    .input(z.object({
-      id: z.string().optional(),
-      username: z.string().optional(),
-    }))
+    .input(
+      z.object({
+        id: z.string().optional(),
+        username: z.string().optional(),
+      })
+    )
     .query(async ({ ctx, input }) => {
       if (!input.id && !input.username) {
         throw new TRPCError({
@@ -70,23 +74,26 @@ export const userRouter = router({
         });
       }
 
-      return user;
+      const { password: _password, email: _email, ...publicProfile } = user;
+      return publicProfile;
     }),
 
   /**
    * Update user profile
    */
   update: protectedProcedure
-    .input(z.object({
-      name: z.string().min(1).max(100).optional(),
-      bio: z.string().max(500).optional(),
-      avatar: z.string().url().optional(),
-      website: z.string().url().optional(),
-      location: z.string().max(100).optional(),
-      theme: z.enum(['LIGHT', 'DARK', 'SYSTEM']).optional(),
-      emailNotifications: z.boolean().optional(),
-      pushNotifications: z.boolean().optional(),
-    }))
+    .input(
+      z.object({
+        name: z.string().min(1).max(100).optional(),
+        bio: z.string().max(500).optional(),
+        avatar: z.string().url().optional(),
+        website: z.string().url().optional(),
+        location: z.string().max(100).optional(),
+        theme: z.enum(['LIGHT', 'DARK', 'SYSTEM']).optional(),
+        emailNotifications: z.boolean().optional(),
+        pushNotifications: z.boolean().optional(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const updatedUser = await ctx.prisma.user.update({
         where: { id: ctx.session.user.id },
@@ -100,11 +107,13 @@ export const userRouter = router({
    * Get user's threads
    */
   getThreads: publicProcedure
-    .input(z.object({
-      userId: z.string(),
-      limit: z.number().min(1).max(100).default(20),
-      cursor: z.string().optional(),
-    }))
+    .input(
+      z.object({
+        userId: z.string(),
+        limit: z.number().min(1).max(100).default(20),
+        cursor: z.string().optional(),
+      })
+    )
     .query(async ({ ctx, input }) => {
       const threads = await ctx.prisma.thread.findMany({
         where: { authorId: input.userId },
@@ -117,7 +126,7 @@ export const userRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
@@ -129,13 +138,7 @@ export const userRouter = router({
               color: true,
             },
           },
-          tags: {
-            select: {
-              id: true,
-              name: true,
-              slug: true,
-            },
-          },
+          tags: tagSelect,
           _count: {
             select: {
               posts: true,
@@ -153,7 +156,7 @@ export const userRouter = router({
       }
 
       return {
-        threads,
+        threads: threads.map(flattenTags),
         nextCursor,
       };
     }),
@@ -162,11 +165,13 @@ export const userRouter = router({
    * Get user's posts
    */
   getPosts: publicProcedure
-    .input(z.object({
-      userId: z.string(),
-      limit: z.number().min(1).max(100).default(20),
-      cursor: z.string().optional(),
-    }))
+    .input(
+      z.object({
+        userId: z.string(),
+        limit: z.number().min(1).max(100).default(20),
+        cursor: z.string().optional(),
+      })
+    )
     .query(async ({ ctx, input }) => {
       const posts = await ctx.prisma.post.findMany({
         where: { authorId: input.userId },
@@ -179,7 +184,7 @@ export const userRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
@@ -215,9 +220,11 @@ export const userRouter = router({
    * Follow a user
    */
   follow: protectedProcedure
-    .input(z.object({
-      userId: z.string(),
-    }))
+    .input(
+      z.object({
+        userId: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       if (input.userId === ctx.session.user.id) {
         throw new TRPCError({
@@ -240,9 +247,11 @@ export const userRouter = router({
    * Unfollow a user
    */
   unfollow: protectedProcedure
-    .input(z.object({
-      userId: z.string(),
-    }))
+    .input(
+      z.object({
+        userId: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       await ctx.prisma.follow.deleteMany({
         where: {
@@ -258,9 +267,11 @@ export const userRouter = router({
    * Block a user
    */
   block: protectedProcedure
-    .input(z.object({
-      userId: z.string(),
-    }))
+    .input(
+      z.object({
+        userId: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       if (input.userId === ctx.session.user.id) {
         throw new TRPCError({
@@ -293,9 +304,11 @@ export const userRouter = router({
    * Unblock a user
    */
   unblock: protectedProcedure
-    .input(z.object({
-      userId: z.string(),
-    }))
+    .input(
+      z.object({
+        userId: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       await ctx.prisma.block.deleteMany({
         where: {

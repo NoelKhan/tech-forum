@@ -1,15 +1,18 @@
 import { z } from 'zod';
-import { router, publicProcedure, protectedProcedure } from '../trpc';
 import { TRPCError } from '@trpc/server';
+import { router, publicProcedure, protectedProcedure } from '../trpc';
+import { publicUserSelect, voteValue } from './shared';
 
 export const commentRouter = router({
   /**
    * Get comments for a post
    */
   getByPost: publicProcedure
-    .input(z.object({
-      postId: z.string(),
-    }))
+    .input(
+      z.object({
+        postId: z.string(),
+      })
+    )
     .query(async ({ ctx, input }) => {
       const comments = await ctx.prisma.comment.findMany({
         where: { postId: input.postId },
@@ -20,7 +23,7 @@ export const commentRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
@@ -39,10 +42,12 @@ export const commentRouter = router({
    * Create a comment
    */
   create: protectedProcedure
-    .input(z.object({
-      postId: z.string(),
-      content: z.string().min(1).max(5000),
-    }))
+    .input(
+      z.object({
+        postId: z.string(),
+        content: z.string().min(1).max(5000),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const post = await ctx.prisma.post.findUnique({
         where: { id: input.postId },
@@ -75,7 +80,7 @@ export const commentRouter = router({
               id: true,
               username: true,
               name: true,
-              avatar: true,
+              image: true,
               role: true,
             },
           },
@@ -89,10 +94,12 @@ export const commentRouter = router({
    * Update a comment
    */
   update: protectedProcedure
-    .input(z.object({
-      id: z.string(),
-      content: z.string().min(1).max(5000),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+        content: z.string().min(1).max(5000),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const comment = await ctx.prisma.comment.findUnique({
         where: { id: input.id },
@@ -128,7 +135,7 @@ export const commentRouter = router({
           editedAt: new Date(),
         },
         include: {
-          author: true,
+          author: { select: publicUserSelect },
         },
       });
 
@@ -139,9 +146,11 @@ export const commentRouter = router({
    * Delete a comment
    */
   delete: protectedProcedure
-    .input(z.object({
-      id: z.string(),
-    }))
+    .input(
+      z.object({
+        id: z.string(),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
       const comment = await ctx.prisma.comment.findUnique({
         where: { id: input.id },
@@ -173,11 +182,14 @@ export const commentRouter = router({
    * Vote on a comment
    */
   vote: protectedProcedure
-    .input(z.object({
-      commentId: z.string(),
-      value: z.enum(['UP', 'DOWN']),
-    }))
+    .input(
+      z.object({
+        commentId: z.string(),
+        value: z.enum(['UP', 'DOWN']),
+      })
+    )
     .mutation(async ({ ctx, input }) => {
+      const value = voteValue(input.value);
       const existingVote = await ctx.prisma.vote.findUnique({
         where: {
           userId_commentId: {
@@ -188,7 +200,7 @@ export const commentRouter = router({
       });
 
       if (existingVote) {
-        if (existingVote.value === input.value) {
+        if (existingVote.value === value) {
           await ctx.prisma.vote.delete({
             where: { id: existingVote.id },
           });
@@ -196,7 +208,7 @@ export const commentRouter = router({
         } else {
           await ctx.prisma.vote.update({
             where: { id: existingVote.id },
-            data: { value: input.value },
+            data: { value },
           });
           return { success: true, action: 'updated' };
         }
@@ -205,7 +217,7 @@ export const commentRouter = router({
           data: {
             userId: ctx.session.user.id,
             commentId: input.commentId,
-            value: input.value,
+            value,
           },
         });
         return { success: true, action: 'created' };

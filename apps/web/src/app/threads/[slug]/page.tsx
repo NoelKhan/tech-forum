@@ -3,22 +3,12 @@
 import { use } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import { ArrowBigUp, ArrowBigDown, Bookmark, Share2, MessageSquare, Eye, Calendar, Edit, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Avatar } from '@/components/ui/avatar';
-import {
-  ArrowBigUp,
-  ArrowBigDown,
-  Bookmark,
-  Share2,
-  MessageSquare,
-  Eye,
-  Calendar,
-  Edit,
-  Trash2,
-} from 'lucide-react';
-import { useState } from 'react';
 
 interface ThreadPageProps {
   params: Promise<{
@@ -37,12 +27,10 @@ export default function ThreadPage({ params }: ThreadPageProps) {
     slug,
   });
 
-  const postsQuery = trpc.post.getByThread.useQuery(
-    {
-      threadId: thread?.id || '',
-      limit: 20,
-    }
-  );
+  const postsQuery = trpc.post.getByThread.useQuery({
+    threadId: thread?.id || '',
+    limit: 20,
+  });
 
   const posts = thread?.id ? (postsQuery.data?.posts ?? []) : [];
 
@@ -116,7 +104,7 @@ export default function ThreadPage({ params }: ThreadPageProps) {
         <Link
           href={`/categories/${thread.category.slug}`}
           className="hover:text-primary"
-          style={{ color: thread.category.color }}
+          style={{ color: thread.category.color ?? undefined }}
         >
           {thread.category.name}
         </Link>
@@ -129,21 +117,11 @@ export default function ThreadPage({ params }: ThreadPageProps) {
         <div className="flex gap-4">
           {/* Vote Section */}
           <div className="flex flex-col items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => handleVote('UP')}
-              disabled={!session}
-            >
+            <Button variant="ghost" size="sm" onClick={() => handleVote('UP')} disabled={!session}>
               <ArrowBigUp className="w-6 h-6" />
             </Button>
             <span className="font-bold text-lg">{thread._count.votes}</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => handleVote('DOWN')}
-              disabled={!session}
-            >
+            <Button variant="ghost" size="sm" onClick={() => handleVote('DOWN')} disabled={!session}>
               <ArrowBigDown className="w-6 h-6" />
             </Button>
           </div>
@@ -154,13 +132,8 @@ export default function ThreadPage({ params }: ThreadPageProps) {
 
             {/* Meta */}
             <div className="flex items-center gap-4 mb-6 text-sm text-muted-foreground">
-              <Link
-                href={`/users/${thread.author.username}`}
-                className="flex items-center gap-2 hover:text-primary"
-              >
-                <Avatar
-                  className="w-6 h-6"
-                />
+              <Link href={`/users/${thread.author.username}`} className="flex items-center gap-2 hover:text-primary">
+                <Avatar className="w-6 h-6" />
                 <span>{thread.author.name || thread.author.username}</span>
               </Link>
               <span>•</span>
@@ -200,12 +173,7 @@ export default function ThreadPage({ params }: ThreadPageProps) {
 
             {/* Actions */}
             <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleBookmark}
-                disabled={!session}
-              >
+              <Button variant="outline" size="sm" onClick={handleBookmark} disabled={!session}>
                 <Bookmark className="w-4 h-4 mr-2" />
                 Bookmark
               </Button>
@@ -273,18 +241,11 @@ export default function ThreadPage({ params }: ThreadPageProps) {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <Link
-                    href={`/users/${post.author.username}`}
-                    className="font-semibold hover:text-primary"
-                  >
+                  <Link href={`/users/${post.author.username}`} className="font-semibold hover:text-primary">
                     {post.author.name || post.author.username}
                   </Link>
-                  <span className="text-sm text-muted-foreground">
-                    {new Date(post.createdAt).toLocaleString()}
-                  </span>
-                  {post.isEdited && (
-                    <span className="text-xs text-muted-foreground">(edited)</span>
-                  )}
+                  <span className="text-sm text-muted-foreground">{new Date(post.createdAt).toLocaleString()}</span>
+                  {post.isEdited && <span className="text-xs text-muted-foreground">(edited)</span>}
                 </div>
                 <div className="prose max-w-none">{post.content}</div>
               </div>
@@ -296,9 +257,7 @@ export default function ThreadPage({ params }: ThreadPageProps) {
       {/* Load More Posts */}
       {posts.length >= 20 && (
         <div className="text-center mt-6">
-          <Button variant="outline">
-            Load More Replies
-          </Button>
+          <Button variant="outline">Load More Replies</Button>
         </div>
       )}
     </div>
