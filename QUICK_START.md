@@ -15,7 +15,7 @@ docker --version # Optional but recommended
 ### 1. Clone & Install
 
 ```bash
-git clone <your-repo-url> tech-forum
+git clone https://github.com/NoelKhan/tech-forum.git
 cd tech-forum
 npm install
 ```
@@ -33,9 +33,10 @@ docker-compose up -d
 ### 3. Configure Environment
 
 ```bash
-cp .env.example .env
+cp packages/db/.env.example packages/db/.env
+cp apps/web/.env.example apps/web/.env.local
 
-# Minimum required in .env:
+# Minimum required (already set in the examples):
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/techforum"
 NEXTAUTH_SECRET="your-secret-here"
 NEXTAUTH_URL="http://localhost:3000"
@@ -108,7 +109,6 @@ tech-forum/
 2. **Explore the code**: Start with `apps/web/src/app/page.tsx`
 3. **Run the database GUI**: `npm run db:studio`
 4. **Check the mobile app**: Open Expo Go and scan QR
-5. **Read PROJECT_SUMMARY.md** for detailed overview
 
 ## Need Help?
 
@@ -156,6 +156,6 @@ npm run db:generate
 ✅ Beautiful UI (TailwindCSS + shadcn/ui)  
 ✅ Docker setup  
 ✅ Comprehensive docs  
-✅ Production-ready architecture  
+✅ Production-ready architecture
 
 **Now start building!** 🎉
