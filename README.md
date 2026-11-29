@@ -156,9 +156,9 @@ npm run dev:mobile       # Mobile only
 
 - [Architecture Overview](./docs/ARCHITECTURE.md)
 - [API Documentation](./docs/API.md)
-- [Database Schema](./docs/DATABASE.md)
+- Database Schema
 - [Deployment Guide](./docs/DEPLOYMENT.md)
-- [Contributing Guidelines](./docs/CONTRIBUTING.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
 
 ## 🔐 Environment Variables
 
@@ -191,7 +191,7 @@ npm start                 # Start Expo
 
 ## 🛠 Development Workflow
 
-1. **Branch Strategy**: GitFlow (main, develop, feature/*, hotfix/*)
+1. **Branch Strategy**: GitFlow (main, develop, feature/_, hotfix/_)
 2. **Commit Convention**: Conventional Commits
 3. **Code Quality**: ESLint, Prettier, Husky pre-commit hooks
 4. **Type Safety**: Full TypeScript coverage
@@ -239,7 +239,7 @@ npm start                 # Start Expo
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 📄 License
 

@@ -7,7 +7,7 @@
 Ensure you have the following installed:
 
 - **Node.js** 18.x or higher
-- **npm** 9.x or higher  
+- **npm** 9.x or higher
 - **PostgreSQL** 14.x or higher
 - **Redis** 7.x or higher (optional but recommended)
 - **Git**
@@ -198,10 +198,12 @@ tRPC provides end-to-end type safety. Here's how to add a new API endpoint:
 
    export const threadRouter = router({
      list: publicProcedure
-       .input(z.object({
-         categoryId: z.string().optional(),
-         limit: z.number().min(1).max(100).default(10),
-       }))
+       .input(
+         z.object({
+           categoryId: z.string().optional(),
+           limit: z.number().min(1).max(100).default(10),
+         })
+       )
        .query(async ({ ctx, input }) => {
          return ctx.prisma.thread.findMany({
            where: input.categoryId ? { categoryId: input.categoryId } : {},
@@ -214,11 +216,13 @@ tRPC provides end-to-end type safety. Here's how to add a new API endpoint:
        }),
 
      create: publicProcedure
-       .input(z.object({
-         title: z.string().min(1).max(200),
-         content: z.string().min(1),
-         categoryId: z.string(),
-       }))
+       .input(
+         z.object({
+           title: z.string().min(1).max(200),
+           content: z.string().min(1),
+           categoryId: z.string(),
+         })
+       )
        .mutation(async ({ ctx, input }) => {
          return ctx.prisma.thread.create({
            data: input,
@@ -483,7 +487,7 @@ import { test, expect } from '@playwright/test';
 test('user can create a thread', async ({ page }) => {
   await page.goto('/');
   await page.click('text=Sign In');
-  
+
   // Sign in flow
   await page.fill('[name="email"]', 'test@example.com');
   await page.fill('[name="password"]', 'password');
@@ -573,7 +577,7 @@ chore: update dependencies
 ### Web Application
 
 1. **Browser DevTools**: Use Chrome/Firefox DevTools
-2. **VS Code Debugger**: 
+2. **VS Code Debugger**:
 
    ```json
    // .vscode/launch.json
@@ -670,4 +674,4 @@ npm install
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines.
