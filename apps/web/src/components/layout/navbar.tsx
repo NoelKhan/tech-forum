@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useSession, signOut } from 'next-auth/react';
+import { useSession, signIn, signOut } from 'next-auth/react';
 import { useTheme } from 'next-themes';
+import { Moon, Sun, User, Settings, LogOut, Bell, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -13,7 +14,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Moon, Sun, User, Settings, LogOut, Bell, Search } from 'lucide-react';
 
 export function Navbar() {
   const { data: session } = useSession();
@@ -27,22 +27,13 @@ export function Navbar() {
             <span className="text-2xl font-bold text-primary">TechForum</span>
           </Link>
           <nav className="hidden md:flex md:gap-6">
-            <Link
-              href="/categories"
-              className="text-sm font-medium transition-colors hover:text-primary"
-            >
+            <Link href="/categories" className="text-sm font-medium transition-colors hover:text-primary">
               Categories
             </Link>
-            <Link
-              href="/threads"
-              className="text-sm font-medium transition-colors hover:text-primary"
-            >
+            <Link href="/threads" className="text-sm font-medium transition-colors hover:text-primary">
               Discussions
             </Link>
-            <Link
-              href="/users"
-              className="text-sm font-medium transition-colors hover:text-primary"
-            >
+            <Link href="/users" className="text-sm font-medium transition-colors hover:text-primary">
               Members
             </Link>
           </nav>
@@ -56,11 +47,7 @@ export function Navbar() {
             </Link>
           </Button>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          >
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
             <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             <span className="sr-only">Toggle theme</span>
@@ -109,12 +96,7 @@ export function Navbar() {
             </>
           ) : (
             <div className="flex items-center gap-2">
-              <Button variant="ghost" asChild>
-                <Link href="/auth/signin">Sign In</Link>
-              </Button>
-              <Button asChild>
-                <Link href="/auth/signup">Sign Up</Link>
-              </Button>
+              <Button onClick={() => signIn()}>Sign In</Button>
             </div>
           )}
         </div>

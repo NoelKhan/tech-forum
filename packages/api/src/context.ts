@@ -33,11 +33,11 @@ export interface CreateContextOptions {
 /**
  * Create context for tRPC
  */
-export const createTRPCContext = async (opts: CreateNextContextOptions) => {
+export const createTRPCContext = async (opts: CreateNextContextOptions & Partial<CreateContextOptions>) => {
   const { req, res } = opts;
 
-  // Session will be set by the web app's middleware
-  const session: Session | null = null;
+  // The web app's API route passes the NextAuth session in.
+  const session: Session | null = opts.session ?? null;
 
   return {
     session,

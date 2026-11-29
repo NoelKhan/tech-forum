@@ -154,6 +154,20 @@ async function main() {
 
   console.log(`✅ Created ${achievements.length} achievements`);
 
+  // Demo account for local use: demo@techforum.dev / techforum-demo
+  await prisma.user.upsert({
+    where: { email: 'demo@techforum.dev' },
+    update: {},
+    create: {
+      email: 'demo@techforum.dev',
+      username: 'demo',
+      name: 'Demo User',
+      // bcrypt hash of "techforum-demo"
+      password: '$2b$10$5S8t/rEHdqkfoXRVSUW3YuLuIWBo1dyDF.zWj2S7YhtZmj0OKfmK.',
+    },
+  });
+  console.log('✅ Demo account: demo@techforum.dev / techforum-demo');
+
   console.log('✅ Database seeded successfully!');
 }
 

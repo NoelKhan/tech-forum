@@ -27,7 +27,7 @@ if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
-  
+
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -80,13 +80,6 @@ export const authOptions: NextAuthOptions = {
 
   session: {
     strategy: 'jwt',
-  },
-
-  pages: {
-    signIn: '/auth/signin',
-    signOut: '/auth/signout',
-    error: '/auth/error',
-    newUser: '/welcome',
   },
 
   callbacks: {

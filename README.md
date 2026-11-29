@@ -7,13 +7,13 @@ It is a work in progress. The API is further along than the screens on top of it
 
 ## What works today
 
-| Part                         | State                                                                                                                               |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| API (`packages/api`)         | tRPC routers for categories, threads, posts, comments, voting, bookmarks, profiles, follow/block, notifications and direct messages |
-| Sign-in (`apps/web`)         | NextAuth with Google, GitHub, Discord, or email and password for existing users (no sign-up page yet)                               |
-| Web pages on the API         | Thread list, thread view (reply, vote, bookmark), new thread, search, settings                                                      |
-| Web pages not on the API yet | Home, profile and notifications are static; messages and admin show sample data                                                     |
-| Mobile (`apps/mobile`)       | Screen layouts only, not connected to the API                                                                                       |
+| Part                         | State                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| API (`packages/api`)         | tRPC routers for categories, threads, posts, comments, voting, bookmarks, profiles, follow/block, notifications and direct messages         |
+| Sign-in (`apps/web`)         | NextAuth with Google, GitHub or Discord, or email and password; the seed adds `demo@techforum.dev` / `techforum-demo` (no sign-up page yet) |
+| Web pages on the API         | Thread list, thread view (reply, vote, bookmark), new thread, search, settings                                                              |
+| Web pages not on the API yet | Home, profile and notifications are static; messages and admin show sample data                                                             |
+| Mobile (`apps/mobile`)       | Screen layouts only, not connected to the API                                                                                               |
 
 The database schema also models tags, attachments, reports, moderation logs and achievements,
 which have no API yet. There are no automated tests yet; CI runs type checks, lint and builds.
