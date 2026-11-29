@@ -13,17 +13,22 @@
   ],
   "author": "Noel Khan",
   "license": "MIT",
-
+  "packageManager": "npm@10.9.7",
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=20.0.0",
     "npm": ">=9.0.0"
   },
   "scripts": {
     "dev": "turbo run dev --parallel",
-    "dev:web": "turbo run dev --filter=web",
-    "dev:mobile": "turbo run dev --filter=mobile",
+    "dev:web": "turbo run dev --filter=@techforum/web",
+    "dev:mobile": "turbo run dev --filter=@techforum/mobile",
     "build": "turbo run build",
-    "build:web": "turbo run build --filter=web",
+    "build:web": "turbo run build --filter=@techforum/web",
     "test": "turbo run test",
     "test:unit": "turbo run test:unit",
     "test:e2e": "turbo run test:e2e",
@@ -33,35 +38,26 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean && rm -rf node_modules",
-    "db:migrate": "turbo run db:migrate --filter=db",
-    "db:push": "turbo run db:push --filter=db",
-    "db:seed": "turbo run db:seed --filter=db",
-    "db:studio": "turbo run db:studio --filter=db",
+    "db:migrate": "turbo run db:migrate --filter=@techforum/db",
+    "db:push": "turbo run db:push --filter=@techforum/db",
+    "db:seed": "turbo run db:seed --filter=@techforum/db",
+    "db:studio": "turbo run db:studio --filter=@techforum/db",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down",
     "docker:logs": "docker-compose logs -f",
-    "prepare": "husky install"
+    "db:generate": "npm run db:generate --workspace=@techforum/db",
+    "postinstall": "npm run db:generate"
   },
   "devDependencies": {
-    "@commitlint/cli": "^18.4.3",
-    "@commitlint/config-conventional": "^18.4.3",
     "@types/node": "^20.10.4",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
     "eslint": "^8.55.0",
-    "eslint-config-custom": "workspace:*",
-    "husky": "^8.0.3",
-    "lint-staged": "^15.2.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-security": "^2.1.1",
     "prettier": "^3.1.1",
     "prettier-plugin-tailwindcss": "^0.5.9",
-    "turbo": "^1.11.2",
+    "turbo": "^2.11.13",
     "typescript": "^5.3.3"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{md,json}": [
-      "prettier --write"
-    ]
   }
 }

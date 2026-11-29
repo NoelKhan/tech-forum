@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@prisma/client": "^5.7.1",
+    "@prisma/client": "^5.22.0",
     "@trpc/server": "^10.45.0",
     "next-auth": "^4.24.13",
     "superjson": "^2.2.1",
