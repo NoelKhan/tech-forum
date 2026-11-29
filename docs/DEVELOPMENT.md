@@ -18,8 +18,8 @@ Ensure you have the following installed:
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/yourusername/techforum.git
-   cd techforum
+   git clone https://github.com/NoelKhan/tech-forum.git
+   cd tech-forum
    ```
 
 2. **Start services with Docker Compose**
