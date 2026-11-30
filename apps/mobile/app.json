@@ -19,6 +19,7 @@
     "extra": {
       "apiUrl": "http://localhost:3000/api"
     },
-    "scheme": "techforum"
+    "scheme": "techforum",
+    "plugins": ["expo-web-browser", "expo-font"]
   }
 }
