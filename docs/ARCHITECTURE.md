@@ -10,7 +10,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ┌─────────────────────────────────────────────────────────────┐
 │                         Clients                              │
 ├──────────────────────┬──────────────────────────────────────┤
-│   Web (Next.js 14)   │   Mobile (React Native + Expo)       │
+│   Web (Next.js 16)   │   Mobile (React Native + Expo)       │
 │   - App Router       │   - iOS & Android                    │
 │   - Server Components│   - Shared API Client                 │
 │   - SSR/SSG          │   - Native Navigation                │
@@ -46,9 +46,9 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 
 ### Frontend
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
-- **UI Library**: React 18
+- **UI Library**: React 19
 - **Styling**: TailwindCSS + shadcn/ui
 - **State Management**: Zustand (client) + React Query (server state)
 - **Forms**: React Hook Form + Zod
@@ -83,12 +83,14 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ### 1. Monorepo Structure
 
 **Why**: Code sharing between web and mobile, unified tooling, easier dependency management.
+
 - Uses npm workspaces + Turbo for fast builds
 - Shared packages: `db`, `api`, `types`, `ui`
 
 ### 2. tRPC for API
 
 **Why**: End-to-end type safety without code generation, excellent DX.
+
 - Automatic type inference
 - No REST boilerplate
 - Works seamlessly with React Query
@@ -96,6 +98,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ### 3. Next.js App Router
 
 **Why**: Latest features, better performance, streaming SSR.
+
 - Server Components for zero JS overhead
 - Parallel routes for complex layouts
 - Server Actions for mutations
@@ -103,6 +106,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ### 4. Prisma ORM
 
 **Why**: Type-safe database access, great migrations, excellent tooling.
+
 - Generated TypeScript types
 - Migration system
 - Prisma Studio for DB exploration
@@ -110,6 +114,7 @@ TechForum is a modern, full-stack forum application built with a focus on perfor
 ### 5. NextAuth.js
 
 **Why**: Industry standard, supports multiple providers, session management.
+
 - OAuth (Google, GitHub, Discord)
 - Credentials provider
 - JWT + database sessions

@@ -20,8 +20,8 @@ which have no API yet. There are no automated tests yet; CI runs type checks, li
 
 ## Tech stack
 
-Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Radix UI, tRPC, TanStack Query,
-Zustand, Zod, NextAuth.js, Prisma, PostgreSQL, React Native (Expo), Turborepo.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Radix UI, tRPC 11, TanStack Query 5,
+Zustand, Zod, NextAuth.js, Prisma, PostgreSQL, React Native (Expo, on React 18), Turborepo.
 
 ## Project structure
 

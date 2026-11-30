@@ -21,7 +21,7 @@ export default function ThreadPage({ params }: ThreadPageProps) {
   const { data: session } = useSession();
   const [postContent, setPostContent] = useState('');
 
-  const utils = trpc.useContext();
+  const utils = trpc.useUtils();
 
   const { data: thread, isLoading } = trpc.thread.getById.useQuery({
     slug,
