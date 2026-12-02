@@ -14,10 +14,7 @@ export const messageRouter = router({
       // Get messages where user is sender or receiver
       const messages = await ctx.prisma.directMessage.findMany({
         where: {
-          OR: [
-            { senderId: ctx.session.user.id },
-            { receiverId: ctx.session.user.id },
-          ],
+          OR: [{ senderId: ctx.session.user.id }, { receiverId: ctx.session.user.id }],
         },
         orderBy: { createdAt: 'desc' },
         include: {
@@ -43,12 +40,8 @@ export const messageRouter = router({
       // Group by conversation partner
       const conversationMap = new Map();
       for (const message of messages) {
-        const partnerId = message.senderId === ctx.session.user.id 
-          ? message.receiverId 
-          : message.senderId;
-        const partner = message.senderId === ctx.session.user.id 
-          ? message.receiver 
-          : message.sender;
+        const partnerId = message.senderId === ctx.session.user.id ? message.receiverId : message.senderId;
+        const partner = message.senderId === ctx.session.user.id ? message.receiver : message.sender;
 
         if (!conversationMap.has(partnerId)) {
           conversationMap.set(partnerId, {
@@ -169,7 +162,7 @@ export const messageRouter = router({
           userId: input.receiverId,
           type: 'MESSAGE',
           title: 'New Message',
-          message: `${ctx.session.user.name || (ctx.session.user as any).username || 'Someone'} sent you a message`,
+          message: `${ctx.session.user.name || ctx.session.user.username || 'Someone'} sent you a message`,
           link: `/messages`,
         },
       });
@@ -210,21 +203,19 @@ export const messageRouter = router({
   }),
 
   // Delete message
-  delete: protectedProcedure
-    .input(z.object({ id: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      const message = await ctx.prisma.directMessage.findUnique({
-        where: { id: input.id },
-      });
+  delete: protectedProcedure.input(z.object({ id: z.string() })).mutation(async ({ ctx, input }) => {
+    const message = await ctx.prisma.directMessage.findUnique({
+      where: { id: input.id },
+    });
 
-      if (!message || message.senderId !== ctx.session.user.id) {
-        throw new Error('Not authorized to delete this message');
-      }
+    if (!message || message.senderId !== ctx.session.user.id) {
+      throw new Error('Not authorized to delete this message');
+    }
 
-      await ctx.prisma.directMessage.delete({
-        where: { id: input.id },
-      });
+    await ctx.prisma.directMessage.delete({
+      where: { id: input.id },
+    });
 
-      return { success: true };
-    }),
+    return { success: true };
+  }),
 });

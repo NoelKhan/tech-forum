@@ -19,6 +19,19 @@ declare module 'next-auth' {
       image?: string | null;
     };
   }
+
+  interface User {
+    username?: string;
+    role?: string;
+  }
+}
+
+declare module 'next-auth/jwt' {
+  interface JWT {
+    id?: string;
+    username?: string;
+    role?: string;
+  }
 }
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient | undefined };
@@ -86,8 +99,8 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, account }) {
       if (user) {
         token.id = user.id;
-        token.username = (user as any).username;
-        token.role = (user as any).role;
+        token.username = user.username;
+        token.role = user.role;
       }
 
       // Update last seen on sign in
@@ -104,8 +117,8 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        (session.user as any).username = token.username;
-        (session.user as any).role = token.role;
+        session.user.username = token.username;
+        session.user.role = token.role;
       }
       return session;
     },

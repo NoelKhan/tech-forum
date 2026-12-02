@@ -1,6 +1,5 @@
 import { PrismaClient } from '@prisma/client';
 import { type inferAsyncReturnType } from '@trpc/server';
-import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
@@ -33,17 +32,13 @@ export interface CreateContextOptions {
 /**
  * Create context for tRPC
  */
-export const createTRPCContext = async (opts: CreateNextContextOptions & Partial<CreateContextOptions>) => {
-  const { req, res } = opts;
-
+export const createTRPCContext = async (opts: Partial<CreateContextOptions> = {}) => {
   // The web app's API route passes the NextAuth session in.
   const session: Session | null = opts.session ?? null;
 
   return {
     session,
     prisma,
-    req,
-    res,
   };
 };
 

@@ -5,7 +5,6 @@ import { PrismaClient } from '@prisma/client';
 import { initTRPC, TRPCError } from '@trpc/server';
 import superjson from 'superjson';
 import { ZodError } from 'zod';
-import { type NextApiRequest, type NextApiResponse } from 'next';
 
 // Prisma client
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
@@ -54,8 +53,7 @@ const t = initTRPC.context<Context>().create({
       ...shape,
       data: {
         ...shape.data,
-        zodError:
-          error.cause instanceof ZodError ? error.cause.flatten() : null,
+        zodError: error.cause instanceof ZodError ? error.cause.flatten() : null,
       },
     };
   },

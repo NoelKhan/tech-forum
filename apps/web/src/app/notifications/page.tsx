@@ -2,23 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import {
-  Bell,
-  MessageSquare,
-  Heart,
-  UserPlus,
-  AtSign,
-  Star,
-  Trash2,
-  Check,
-  CheckCheck,
-  Settings,
-  Filter,
-} from 'lucide-react';
+import { Bell, MessageSquare, Heart, UserPlus, AtSign, Trash2, Check, CheckCheck, Settings } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Avatar } from '@/components/ui/avatar';
 
 type NotificationType = 'all' | 'mentions' | 'replies' | 'follows' | 'likes';
 

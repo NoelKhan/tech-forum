@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { TRPCError } from '@trpc/server';
 import { router, publicProcedure, protectedProcedure } from '../trpc';
@@ -17,7 +18,7 @@ export const postRouter = router({
       })
     )
     .query(async ({ ctx, input }) => {
-      let orderBy: any = { createdAt: 'asc' };
+      let orderBy: Prisma.PostOrderByWithRelationInput | Prisma.PostOrderByWithRelationInput[] = { createdAt: 'asc' };
       if (input.sort === 'popular') {
         orderBy = [{ votes: { _count: 'desc' } }, { createdAt: 'asc' }];
       }
@@ -239,7 +240,7 @@ export const postRouter = router({
         });
       }
 
-      const user = ctx.session.user as any;
+      const { user } = ctx.session;
       if (post.authorId !== ctx.session.user.id && user.role !== 'ADMIN' && user.role !== 'MODERATOR') {
         throw new TRPCError({
           code: 'FORBIDDEN',

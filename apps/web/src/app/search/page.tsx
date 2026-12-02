@@ -8,7 +8,6 @@ import { Search, MessageSquare, Folder, User } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 type SearchType = 'all' | 'threads' | 'categories' | 'users';
 
@@ -29,13 +28,13 @@ function SearchResults() {
 
   // Filter results based on search query
   const filteredThreads = threads.filter(
-    (thread: any) =>
+    (thread) =>
       thread.title?.toLowerCase().includes(query.toLowerCase()) ||
       thread.content?.toLowerCase().includes(query.toLowerCase())
   );
 
   const filteredCategories = categories.filter(
-    (category: any) =>
+    (category) =>
       category.name?.toLowerCase().includes(query.toLowerCase()) ||
       category.description?.toLowerCase().includes(query.toLowerCase())
   );
@@ -101,7 +100,7 @@ function SearchResults() {
                 Threads ({filteredThreads.length})
               </h2>
               <div className="space-y-3">
-                {filteredThreads.map((thread: any) => (
+                {filteredThreads.map((thread) => (
                   <Card key={thread.id} className="hover:shadow-md transition-shadow">
                     <CardHeader className="pb-2">
                       <Link href={`/threads/${thread.slug}`}>
@@ -130,7 +129,7 @@ function SearchResults() {
                 Categories ({filteredCategories.length})
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredCategories.map((category: any) => (
+                {filteredCategories.map((category) => (
                   <Link key={category.id} href={`/categories/${category.slug}`}>
                     <Card className="h-full hover:shadow-md transition-shadow">
                       <CardHeader>

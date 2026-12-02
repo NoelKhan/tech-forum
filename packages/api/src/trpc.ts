@@ -13,8 +13,7 @@ const t = initTRPC.context<Context>().create({
       ...shape,
       data: {
         ...shape.data,
-        zodError:
-          error.cause instanceof ZodError ? error.cause.flatten() : null,
+        zodError: error.cause instanceof ZodError ? error.cause.flatten() : null,
       },
     };
   },
@@ -29,14 +28,14 @@ export const publicProcedure = t.procedure;
  * Protected procedure - requires authentication
  */
 export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
-  const session = ctx.session as { user: { id: string; email?: string; name?: string; role?: string } } | null;
-  if (!session || !session.user) {
+  const { session } = ctx;
+  if (!session?.user) {
     throw new TRPCError({ code: 'UNAUTHORIZED' });
   }
   return next({
     ctx: {
       ...ctx,
-      session: { ...session, user: session.user },
+      session,
     },
   });
 });
@@ -45,7 +44,7 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
  * Admin procedure - requires admin role
  */
 export const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  const user = ctx.session.user as any;
+  const { user } = ctx.session;
   if (user.role !== 'ADMIN' && user.role !== 'MODERATOR') {
     throw new TRPCError({ code: 'FORBIDDEN' });
   }

@@ -2,17 +2,17 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { formatDistanceToNow } from 'date-fns';
+import { MessageSquare, ThumbsUp, Eye, Plus } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { formatDistanceToNow } from 'date-fns';
-import { MessageSquare, ThumbsUp, Eye, Plus } from 'lucide-react';
 
 export default function ThreadsPage() {
   const [sort, setSort] = useState<'recent' | 'popular' | 'trending'>('recent');
-  
+
   const { data, isLoading } = trpc.thread.getAll.useQuery({
     sort,
     limit: 20,
@@ -63,15 +63,13 @@ export default function ThreadsPage() {
       {/* Thread List */}
       <div className="space-y-4">
         {threads.length > 0 ? (
-          threads.map((thread: any) => (
+          threads.map((thread) => (
             <Card key={thread.id} className="hover:shadow-md transition-shadow">
               <CardHeader className="pb-2">
                 <div className="flex items-start gap-4">
                   <Avatar className="h-10 w-10">
                     <AvatarImage src={thread.author?.image || undefined} />
-                    <AvatarFallback>
-                      {thread.author?.username?.slice(0, 2).toUpperCase() || 'U'}
-                    </AvatarFallback>
+                    <AvatarFallback>{thread.author?.username?.slice(0, 2).toUpperCase() || 'U'}</AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <Link href={`/threads/${thread.slug}`}>
@@ -86,10 +84,7 @@ export default function ThreadsPage() {
                       {thread.category && (
                         <>
                           <span>•</span>
-                          <Link 
-                            href={`/categories/${thread.category.slug}`}
-                            className="hover:text-primary"
-                          >
+                          <Link href={`/categories/${thread.category.slug}`} className="hover:text-primary">
                             {thread.category.name}
                           </Link>
                         </>
@@ -99,9 +94,7 @@ export default function ThreadsPage() {
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground line-clamp-2 mb-4">
-                  {thread.content?.slice(0, 200)}...
-                </p>
+                <p className="text-muted-foreground line-clamp-2 mb-4">{thread.content?.slice(0, 200)}...</p>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-1">
                     <ThumbsUp className="h-4 w-4" />
@@ -113,12 +106,12 @@ export default function ThreadsPage() {
                   </div>
                   <div className="flex items-center gap-1">
                     <Eye className="h-4 w-4" />
-                    <span>{thread.viewCount || 0}</span>
+                    <span>{thread.views}</span>
                   </div>
                 </div>
                 {thread.tags && thread.tags.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
-                    {thread.tags.map((tag: any) => (
+                    {thread.tags.map((tag) => (
                       <Badge key={tag.id} variant="secondary">
                         {tag.name}
                       </Badge>

@@ -2,7 +2,7 @@ import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 import { TRPCError } from '@trpc/server';
 import { getServerSession } from 'next-auth';
 import { appRouter } from '@/server/api/root';
-import { prisma } from '@/server/api/trpc';
+import { createTRPCContext } from '@/server/api/trpc';
 import { authOptions } from '@/lib/auth';
 
 const handler = (req: Request) =>
@@ -10,14 +10,7 @@ const handler = (req: Request) =>
     endpoint: '/api/trpc',
     req,
     router: appRouter,
-    createContext: async () => {
-      return {
-        session: await getServerSession(authOptions),
-        prisma,
-        req: undefined as any,
-        res: undefined as any,
-      };
-    },
+    createContext: async () => createTRPCContext({ session: await getServerSession(authOptions) }),
     onError:
       process.env.NODE_ENV === 'development'
         ? ({ path, error }: { path: string | undefined; error: TRPCError }) => {

@@ -14,12 +14,12 @@ export default function NewThreadPage() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [categoryId, setCategoryId] = useState('');
-  const [tagIds, setTagIds] = useState<string[]>([]);
+  const [tagIds] = useState<string[]>([]);
 
   const { data: categories } = trpc.category.getAll.useQuery();
 
   const createThreadMutation = trpc.thread.create.useMutation({
-    onSuccess: (data: any) => {
+    onSuccess: (data) => {
       router.push(`/threads/${data.slug}`);
     },
   });
@@ -41,9 +41,7 @@ export default function NewThreadPage() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <Card className="p-12 text-center">
           <h1 className="text-2xl font-bold mb-4">Please sign in</h1>
-          <p className="mb-6 text-muted-foreground">
-            You need to be signed in to create a thread
-          </p>
+          <p className="mb-6 text-muted-foreground">You need to be signed in to create a thread</p>
           <Link href="/auth/signin">
             <Button>Sign In</Button>
           </Link>
@@ -73,9 +71,7 @@ export default function NewThreadPage() {
               minLength={5}
               maxLength={200}
             />
-            <p className="text-sm text-muted-foreground mt-1">
-              {title.length}/200 characters
-            </p>
+            <p className="text-sm text-muted-foreground mt-1">{title.length}/200 characters</p>
           </div>
 
           {/* Category */}
@@ -90,7 +86,7 @@ export default function NewThreadPage() {
               required
             >
               <option value="">Select a category</option>
-              {categories?.map((category: any) => (
+              {categories?.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
@@ -112,9 +108,7 @@ export default function NewThreadPage() {
               minLength={10}
               maxLength={50000}
             />
-            <p className="text-sm text-muted-foreground mt-1">
-              {content.length}/50,000 characters
-            </p>
+            <p className="text-sm text-muted-foreground mt-1">{content.length}/50,000 characters</p>
           </div>
 
           {/* Guidelines */}
@@ -138,12 +132,7 @@ export default function NewThreadPage() {
             </Link>
             <Button
               type="submit"
-              disabled={
-                createThreadMutation.isPending ||
-                !title.trim() ||
-                !content.trim() ||
-                !categoryId
-              }
+              disabled={createThreadMutation.isPending || !title.trim() || !content.trim() || !categoryId}
             >
               {createThreadMutation.isPending ? 'Creating...' : 'Create Thread'}
             </Button>

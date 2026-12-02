@@ -159,7 +159,7 @@ export default function ThreadPage({ params }: ThreadPageProps) {
             {/* Tags */}
             {thread.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-6">
-                {thread.tags.map((tag: any) => (
+                {thread.tags.map((tag) => (
                   <Link
                     key={tag.id}
                     href={`/threads?tag=${tag.slug}`}
@@ -231,7 +231,7 @@ export default function ThreadPage({ params }: ThreadPageProps) {
         <h2 className="text-2xl font-bold mb-4">
           {thread._count.posts} {thread._count.posts === 1 ? 'Reply' : 'Replies'}
         </h2>
-        {posts.map((post: any) => (
+        {posts.map((post) => (
           <Card key={post.id} className="p-6">
             <div className="flex gap-4">
               <div className="flex flex-col items-center gap-2">

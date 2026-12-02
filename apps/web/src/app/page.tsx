@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { prisma } from '../../../../packages/db';
+import { ArrowRight, TrendingUp, Users, MessageSquare, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, TrendingUp, Users, MessageSquare, Sparkles } from 'lucide-react';
+import { prisma } from '../../../../packages/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,8 +68,8 @@ export default async function HomePage() {
                 Welcome to <span className="text-primary">TechForum</span>
               </h1>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                The ultimate community for gamers, developers, and tinkerers.
-                Share knowledge, connect, and grow together.
+                The ultimate community for gamers, developers, and tinkerers. Share knowledge, connect, and grow
+                together.
               </p>
             </div>
             <div className="flex gap-4">
@@ -128,7 +128,7 @@ export default async function HomePage() {
             <p className="text-muted-foreground">Find the perfect place for your discussions</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category: any) => (
+            {categories.map((category) => (
               <Link key={category.id} href={`/categories/${category.slug}`}>
                 <Card className="h-full transition-colors hover:bg-accent">
                   <CardHeader>
@@ -136,9 +136,7 @@ export default async function HomePage() {
                       <span className="text-2xl">{category.icon}</span>
                       <CardTitle className="text-xl">{category.name}</CardTitle>
                     </div>
-                    <CardDescription className="line-clamp-2">
-                      {category.description}
-                    </CardDescription>
+                    <CardDescription className="line-clamp-2">{category.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
@@ -166,21 +164,22 @@ export default async function HomePage() {
           </div>
           <div className="space-y-4">
             {recentThreads.length > 0 ? (
-              recentThreads.map((thread: any) => (
+              recentThreads.map((thread) => (
                 <Card key={thread.id}>
                   <CardHeader>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 space-y-1">
-                        <Link
-                          href={`/threads/${thread.slug}`}
-                          className="hover:underline"
-                        >
+                        <Link href={`/threads/${thread.slug}`} className="hover:underline">
                           <CardTitle className="text-xl">{thread.title}</CardTitle>
                         </Link>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <span
                             className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
-                            style={{ backgroundColor: `${thread.category.color}20`, color: thread.category.color }}
+                            style={
+                              thread.category.color
+                                ? { backgroundColor: `${thread.category.color}20`, color: thread.category.color }
+                                : undefined
+                            }
                           >
                             <span>{thread.category.icon}</span>
                             {thread.category.name}

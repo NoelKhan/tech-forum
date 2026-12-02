@@ -1,22 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { MessageSquare, Send, Search, MoreVertical, Trash2, Archive, Plus, Check, CheckCheck } from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar } from '@/components/ui/avatar';
-import {
-  MessageSquare,
-  Send,
-  Search,
-  MoreVertical,
-  Trash2,
-  Archive,
-  Plus,
-  Check,
-  CheckCheck,
-} from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 
 // Mock conversations data - would come from API
 const mockConversations = [
@@ -30,7 +19,7 @@ const mockConversations = [
       online: true,
     },
     lastMessage: {
-      content: "Hey, did you see the new GPU benchmarks I posted?",
+      content: 'Hey, did you see the new GPU benchmarks I posted?',
       sentAt: new Date(Date.now() - 1000 * 60 * 5),
       isOwnMessage: false,
     },
@@ -46,7 +35,7 @@ const mockConversations = [
       online: false,
     },
     lastMessage: {
-      content: "Thanks for the code review!",
+      content: 'Thanks for the code review!',
       sentAt: new Date(Date.now() - 1000 * 60 * 60 * 2),
       isOwnMessage: true,
     },
@@ -73,21 +62,21 @@ const mockConversations = [
 const mockMessages = [
   {
     id: 'm1',
-    content: "Hey, did you see the new GPU benchmarks I posted?",
+    content: 'Hey, did you see the new GPU benchmarks I posted?',
     sentAt: new Date(Date.now() - 1000 * 60 * 5),
     senderId: 'user1',
     read: true,
   },
   {
     id: 'm2',
-    content: "The RTX 4090 results are insane!",
+    content: 'The RTX 4090 results are insane!',
     sentAt: new Date(Date.now() - 1000 * 60 * 4),
     senderId: 'user1',
     read: true,
   },
   {
     id: 'm3',
-    content: "Yeah I saw them! Those numbers are wild. The power consumption though...",
+    content: 'Yeah I saw them! Those numbers are wild. The power consumption though...',
     sentAt: new Date(Date.now() - 1000 * 60 * 3),
     senderId: 'currentUser',
     read: true,
@@ -102,19 +91,16 @@ const mockMessages = [
 ];
 
 export default function MessagesPage() {
-  const [selectedConversation, setSelectedConversation] = useState<string | null>(
-    mockConversations[0].id
-  );
+  const [selectedConversation, setSelectedConversation] = useState<string | null>(mockConversations[0].id);
   const [newMessage, setNewMessage] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const currentConversation = mockConversations.find(
-    (c) => c.id === selectedConversation
-  );
+  const currentConversation = mockConversations.find((c) => c.id === selectedConversation);
 
-  const filteredConversations = mockConversations.filter((c) =>
-    c.participant.username.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    c.participant.displayName.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredConversations = mockConversations.filter(
+    (c) =>
+      c.participant.username.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.participant.displayName.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const handleSendMessage = (e: React.FormEvent) => {
@@ -156,9 +142,7 @@ export default function MessagesPage() {
             {/* Conversations */}
             <div className="flex-1 overflow-y-auto">
               {filteredConversations.length === 0 ? (
-                <div className="p-4 text-center text-muted-foreground">
-                  No conversations found
-                </div>
+                <div className="p-4 text-center text-muted-foreground">No conversations found</div>
               ) : (
                 filteredConversations.map((conversation) => (
                   <button
@@ -180,9 +164,7 @@ export default function MessagesPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium truncate">
-                          {conversation.participant.displayName}
-                        </span>
+                        <span className="font-medium truncate">{conversation.participant.displayName}</span>
                         <span className="text-xs text-muted-foreground">
                           {formatDistanceToNow(conversation.lastMessage.sentAt, {
                             addSuffix: false,
@@ -217,14 +199,10 @@ export default function MessagesPage() {
                     </div>
                   </Avatar>
                   <div>
-                    <h2 className="font-semibold">
-                      {currentConversation.participant.displayName}
-                    </h2>
+                    <h2 className="font-semibold">{currentConversation.participant.displayName}</h2>
                     <p className="text-xs text-muted-foreground">
                       @{currentConversation.participant.username}
-                      {currentConversation.participant.online && (
-                        <span className="text-green-500 ml-2">● Online</span>
-                      )}
+                      {currentConversation.participant.online && <span className="text-green-500 ml-2">● Online</span>}
                     </p>
                   </div>
                 </div>
@@ -246,37 +224,22 @@ export default function MessagesPage() {
                 {mockMessages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex ${
-                      message.senderId === 'currentUser'
-                        ? 'justify-end'
-                        : 'justify-start'
-                    }`}
+                    className={`flex ${message.senderId === 'currentUser' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
                       className={`max-w-[70%] rounded-2xl px-4 py-2 ${
-                        message.senderId === 'currentUser'
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-muted'
+                        message.senderId === 'currentUser' ? 'bg-primary text-primary-foreground' : 'bg-muted'
                       }`}
                     >
                       <p className="text-sm">{message.content}</p>
                       <div
                         className={`flex items-center justify-end gap-1 mt-1 text-xs ${
-                          message.senderId === 'currentUser'
-                            ? 'text-primary-foreground/70'
-                            : 'text-muted-foreground'
+                          message.senderId === 'currentUser' ? 'text-primary-foreground/70' : 'text-muted-foreground'
                         }`}
                       >
-                        <span>
-                          {formatDistanceToNow(message.sentAt, { addSuffix: true })}
-                        </span>
-                        {message.senderId === 'currentUser' && (
-                          message.read ? (
-                            <CheckCheck className="w-3 h-3" />
-                          ) : (
-                            <Check className="w-3 h-3" />
-                          )
-                        )}
+                        <span>{formatDistanceToNow(message.sentAt, { addSuffix: true })}</span>
+                        {message.senderId === 'currentUser' &&
+                          (message.read ? <CheckCheck className="w-3 h-3" /> : <Check className="w-3 h-3" />)}
                       </div>
                     </div>
                   </div>

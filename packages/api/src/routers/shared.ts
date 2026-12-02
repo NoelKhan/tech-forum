@@ -16,7 +16,10 @@ export const tagSelect = {
 } as const;
 
 // ...and flatten it, so clients get `thread.tags` as [{ id, name, slug }].
-export const flattenTags = <T extends { tags: { tag: { id: string; name: string; slug: string } }[] }>(thread: T) => ({
+// The explicit return type matters: a spread of the generic T would type `tags` as both shapes at once.
+export const flattenTags = <T extends { tags: { tag: { id: string; name: string; slug: string } }[] }>(
+  thread: T
+): Omit<T, 'tags'> & { tags: T['tags'][number]['tag'][] } => ({
   ...thread,
   tags: thread.tags.map((t) => t.tag),
 });

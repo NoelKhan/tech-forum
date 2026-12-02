@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { TRPCError } from '@trpc/server';
 import { router, publicProcedure, protectedProcedure } from '../trpc';
@@ -18,7 +19,7 @@ export const threadRouter = router({
       })
     )
     .query(async ({ ctx, input }) => {
-      const whereClause: any = {
+      const whereClause: Prisma.ThreadWhereInput = {
         isPinned: false,
         isLocked: false,
       };
@@ -35,7 +36,9 @@ export const threadRouter = router({
         };
       }
 
-      let orderBy: any = { createdAt: 'desc' };
+      let orderBy: Prisma.ThreadOrderByWithRelationInput | Prisma.ThreadOrderByWithRelationInput[] = {
+        createdAt: 'desc',
+      };
       if (input.sort === 'popular') {
         orderBy = { views: 'desc' };
       } else if (input.sort === 'trending') {
@@ -277,7 +280,7 @@ export const threadRouter = router({
         });
       }
 
-      const user = ctx.session.user as any;
+      const { user } = ctx.session;
       if (thread.authorId !== ctx.session.user.id && user.role !== 'ADMIN' && user.role !== 'MODERATOR') {
         throw new TRPCError({
           code: 'FORBIDDEN',

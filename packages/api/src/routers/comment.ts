@@ -163,7 +163,7 @@ export const commentRouter = router({
         });
       }
 
-      const user = ctx.session.user as any;
+      const { user } = ctx.session;
       if (comment.authorId !== ctx.session.user.id && user.role !== 'ADMIN' && user.role !== 'MODERATOR') {
         throw new TRPCError({
           code: 'FORBIDDEN',

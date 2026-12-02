@@ -1,9 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Avatar } from '@/components/ui/avatar';
 import {
   Shield,
   AlertTriangle,
@@ -18,10 +15,12 @@ import {
   TrendingUp,
   Users,
   FileText,
-  Settings,
   BarChart3,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Avatar } from '@/components/ui/avatar';
 
 type TabType = 'overview' | 'reports' | 'users' | 'content' | 'logs';
 
@@ -145,9 +144,7 @@ export default function AdminPage() {
             key={id}
             onClick={() => setActiveTab(id as TabType)}
             className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === id
-                ? 'border-primary text-primary'
-                : 'border-transparent hover:text-primary'
+              activeTab === id ? 'border-primary text-primary' : 'border-transparent hover:text-primary'
             }`}
           >
             <Icon className="w-4 h-4" />
@@ -227,17 +224,11 @@ export default function AdminPage() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <span
-                          className={`px-2 py-1 rounded-full text-xs font-medium ${getReportTypeColor(
-                            report.type
-                          )}`}
+                          className={`px-2 py-1 rounded-full text-xs font-medium ${getReportTypeColor(report.type)}`}
                         >
                           {report.type}
                         </span>
-                        <span
-                          className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(
-                            report.status
-                          )}`}
-                        >
+                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(report.status)}`}>
                           {report.status}
                         </span>
                       </div>
@@ -283,23 +274,13 @@ export default function AdminPage() {
               <div className="flex items-start gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${getReportTypeColor(
-                        report.type
-                      )}`}
-                    >
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getReportTypeColor(report.type)}`}>
                       {report.type}
                     </span>
-                    <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(
-                        report.status
-                      )}`}
-                    >
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(report.status)}`}>
                       {report.status}
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      {report.targetType}
-                    </span>
+                    <span className="text-xs text-muted-foreground">{report.targetType}</span>
                   </div>
                   <p className="text-sm mb-2">{report.content}</p>
                   <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -309,9 +290,7 @@ export default function AdminPage() {
                     <span>
                       By: <strong>@{report.reporter.username}</strong>
                     </span>
-                    <span>
-                      {formatDistanceToNow(report.createdAt, { addSuffix: true })}
-                    </span>
+                    <span>{formatDistanceToNow(report.createdAt, { addSuffix: true })}</span>
                   </div>
                   {report.resolvedBy && (
                     <p className="text-xs text-green-600 mt-2">
@@ -360,10 +339,7 @@ export default function AdminPage() {
                   <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <span>{user.reportCount} reports</span>
                     <span>Status: {user.status}</span>
-                    <span>
-                      Last active:{' '}
-                      {formatDistanceToNow(user.lastActive, { addSuffix: true })}
-                    </span>
+                    <span>Last active: {formatDistanceToNow(user.lastActive, { addSuffix: true })}</span>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -391,9 +367,7 @@ export default function AdminPage() {
         <Card className="p-8 text-center">
           <FileText className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
           <h2 className="text-xl font-semibold mb-2">Content Moderation</h2>
-          <p className="text-muted-foreground">
-            Review and moderate threads, posts, and comments
-          </p>
+          <p className="text-muted-foreground">Review and moderate threads, posts, and comments</p>
         </Card>
       )}
 
@@ -402,9 +376,7 @@ export default function AdminPage() {
         <Card className="p-8 text-center">
           <Clock className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
           <h2 className="text-xl font-semibold mb-2">Moderation Logs</h2>
-          <p className="text-muted-foreground">
-            View history of all moderation actions
-          </p>
+          <p className="text-muted-foreground">View history of all moderation actions</p>
         </Card>
       )}
     </div>
