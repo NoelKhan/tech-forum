@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function ProfileScreen() {
@@ -21,10 +14,7 @@ export default function ProfileScreen() {
           <Text style={styles.signInDescription}>
             Sign in to participate in discussions, earn reputation, and connect with the community
           </Text>
-          <TouchableOpacity
-            style={styles.signInButton}
-            onPress={() => setIsSignedIn(true)}
-          >
+          <TouchableOpacity style={styles.signInButton} onPress={() => setIsSignedIn(true)}>
             <Text style={styles.signInButtonText}>Sign In</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.createAccountButton}>
@@ -43,7 +33,7 @@ export default function ProfileScreen() {
         </View>
         <Text style={styles.username}>@username</Text>
         <Text style={styles.bio}>Passionate gamer & developer</Text>
-        
+
         <View style={styles.statsRow}>
           <View style={styles.stat}>
             <Text style={styles.statNumber}>42</Text>

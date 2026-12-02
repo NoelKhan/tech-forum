@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-  RefreshControl,
-} from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 type Notification = {
@@ -108,9 +101,7 @@ export default function NotificationsScreen() {
   }, []);
 
   const markAsRead = (id: string) => {
-    setNotifications(
-      notifications.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
+    setNotifications(notifications.map((n) => (n.id === id ? { ...n, read: true } : n)));
   };
 
   const markAllAsRead = () => {
@@ -124,24 +115,13 @@ export default function NotificationsScreen() {
       style={[styles.notificationItem, !item.read && styles.unreadItem]}
       onPress={() => markAsRead(item.id)}
     >
-      <View
-        style={[
-          styles.iconContainer,
-          { backgroundColor: getIconColor(item.type) + '20' },
-        ]}
-      >
-        <Ionicons
-          name={getIconName(item.type)}
-          size={20}
-          color={getIconColor(item.type)}
-        />
+      <View style={[styles.iconContainer, { backgroundColor: getIconColor(item.type) + '20' }]}>
+        <Ionicons name={getIconName(item.type)} size={20} color={getIconColor(item.type)} />
       </View>
       <View style={styles.notificationContent}>
         <Text style={styles.notificationText}>
           <Text style={styles.actorName}>@{item.actor}</Text> {item.message}
-          {item.target && (
-            <Text style={styles.targetText}> "{item.target}"</Text>
-          )}
+          {item.target && <Text style={styles.targetText}> “{item.target}”</Text>}
         </Text>
         <Text style={styles.timeText}>{formatTime(item.createdAt)}</Text>
       </View>
@@ -171,9 +151,7 @@ export default function NotificationsScreen() {
           data={notifications}
           renderItem={renderNotification}
           keyExtractor={(item) => item.id}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
           contentContainerStyle={styles.listContent}
         />
       )}

@@ -1,5 +1,0 @@
-{
-  "root": true,
-  "extends": ["expo"],
-  "ignorePatterns": ["node_modules/", ".expo/"]
-}

@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, StyleSheet, TextInput, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function SearchScreen() {
@@ -35,13 +28,11 @@ export default function SearchScreen() {
           <View style={styles.emptyState}>
             <Ionicons name="search-outline" size={64} color="#ccc" />
             <Text style={styles.emptyTitle}>Search TechForum</Text>
-            <Text style={styles.emptyDescription}>
-              Find discussions, users, and topics
-            </Text>
+            <Text style={styles.emptyDescription}>Find discussions, users, and topics</Text>
           </View>
         ) : (
           <View style={styles.results}>
-            <Text style={styles.sectionTitle}>Results for "{searchQuery}"</Text>
+            <Text style={styles.sectionTitle}>Results for “{searchQuery}”</Text>
             <TouchableOpacity style={styles.resultCard}>
               <Text style={styles.resultTitle}>Sample Discussion Result</Text>
               <Text style={styles.resultMeta}>in Gaming • by user123</Text>
