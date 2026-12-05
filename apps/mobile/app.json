@@ -4,6 +4,7 @@
     "slug": "techforum",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "assetBundlePatterns": ["**/*"],
     "ios": {
@@ -11,7 +12,14 @@
       "bundleIdentifier": "com.techforum.app"
     },
     "android": {
-      "package": "com.techforum.app"
+      "package": "com.techforum.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#3B82F6"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
     },
     "extra": {
       "apiUrl": "http://localhost:3000/api"
