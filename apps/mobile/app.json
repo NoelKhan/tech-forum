@@ -25,6 +25,19 @@
       "apiUrl": "http://localhost:3000/api"
     },
     "scheme": "techforum",
-    "plugins": ["expo-web-browser", "expo-font", "expo-status-bar"]
+    "plugins": [
+      "expo-web-browser",
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 192,
+          "resizeMode": "contain",
+          "backgroundColor": "#3B82F6"
+        }
+      ]
+    ]
   }
 }
